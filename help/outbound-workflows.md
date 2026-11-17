@@ -1,6 +1,6 @@
 ---
 title: Créer et gérer des workflows sortants
-description: Découvrez comment créer, partager, réviser et gérer des workflows sortants générés par l’IA dans [!DNL Adobe Marketo Qualifier] d’exécuter des cadences de sensibilisation pilotées par les objectifs.
+description: Découvrez comment créer, partager, réviser et gérer des workflows sortants générés par l’IA dans [!DNL Adobe Marketo Qualifier] pour exécuter des cadences de sensibilisation axées sur des objectifs.
 feature: Agentic AI, Sales Insights, Account Journeys
 role: User
 TQID: 'https://experienceleague.adobe.com/n3FbuiM2zF9QSqaKx1bhBSdbsf-w7vEsEGjCQTBo3g4'
@@ -21,9 +21,9 @@ topic_v2:
     internal-label: Artificial intelligence
   - id: beb7a3c1-66ab-4786-b879-7621375b3c40
     internal-label: Email marketing
-source-git-commit: 633ca975d4fe58bdcc84caf633049ae1190b0f56
+source-git-commit: adcfe279f38ca319589612820351c48af750bad9
 workflow-type: tm+mt
-source-wordcount: '3086'
+source-wordcount: '3140'
 ht-degree: 0%
 ---
 
@@ -33,10 +33,10 @@ Un workflow sortant est une cadence de diffusion pilotée par les objectifs. Vou
 
 Un workflow sortant connecte quatre éléments :
 
-* **Objectif** : résultat que vous attendez de la sensibilisation, tel que la réservation d’un appel de découverte ou l’augmentation de l’enregistrement à un événement.
-* **Filtres de ciblage**—Conditions déterminant les prospects éligibles.
+* **Objectif** : résultat que vous attendez de la sensibilisation, tel que la réservation d’un appel de découverte ou l’augmentation de l’enregistrement à l’événement.
+* **Filtres de ciblage** : conditions qui déterminent les prospects éligibles.
 * **Cadence des points de contact** : séquence ordonnée d’étapes d’e-mail, d’appel téléphonique et LinkedInMail.
-* **Contenu d’e-mail personnalisé** : contenu généré par l’IA en fonction du profil du prospect, du contexte du compte, de l’historique de l’engagement et des actualités récentes.
+* **Contenu d’e-mail personnalisé** : contenu généré par l’IA en fonction du profil du prospect, du contexte du compte, de l’historique d’engagement et des actualités récentes.
 
 L’IA utilise l’objectif pour suggérer des filtres de ciblage, concevoir la cadence, créer des brouillons d’invites de point de contact et personnaliser chaque e-mail généré.
 
@@ -44,10 +44,10 @@ L’IA utilise l’objectif pour suggérer des filtres de ciblage, concevoir la 
 
 | Concept | Description |
 | --- | --- |
-| **Workflow sortant** | Activité sortante réutilisable définie par un objectif, des filtres de ciblage, une cadence et des paramètres. |
+| **Workflow Sortant** | Activité sortante réutilisable définie par un objectif, des filtres de ciblage, une cadence et des paramètres. |
 | **Objectif** | Ce que la sensibilisation devrait accomplir. |
-| **Point de contact** | Une étape de la cadence (e-mail, appel téléphonique ou LinkedInMail), planifiée par rapport à l’inscription. |
-| **invite de point de contact** | Instructions que l’IA suit lors de la génération de l’objet et du corps d’un e-mail pour un prospect, notamment le ton, la longueur, le focus et le call to action. |
+| **Point De Contact** | Une étape de la cadence (e-mail, appel téléphonique ou LinkedInMail), planifiée par rapport à l’inscription. |
+| **Invite de point de contact** | Instructions que l’IA suit lors de la génération de l’objet et du corps d’un e-mail pour un prospect, notamment le ton, la longueur, le focus et le call to action. |
 | **Cadence** | La séquence complète des points de contact : combien, dans quel ordre et à quels jours. |
 | **Filtre de ciblage** | Une condition qui limite le workflow sortant à un sous-ensemble de prospects. |
 | **Brouillon** | Un e-mail généré qui est prêt pour la révision mais pas encore approuvé. |
@@ -69,9 +69,9 @@ Les administrateurs peuvent affecter le workflow sortant à un coéquipier plut�
 
 L’objectif définit le résultat prévu et guide le ciblage, la cadence et la génération d’e-mails.
 
-1. Pour créer votre propre objectif, sélectionnez **[!UICONTROL Démarrer à partir de zéro]** ou, pour utiliser un modèle enregistré, sélectionnez **[!UICONTROL Démarrer à partir d’un modèle]**.
+1. Pour écrire votre propre objectif, sélectionnez **[!UICONTROL Démarrer à partir de zéro]**, ou pour utiliser un modèle enregistré, sélectionnez **[!UICONTROL Démarrer à partir d&#39;un modèle]**.
 
-1. Sélectionnez l’un des **[!UICONTROL Objectifs recommandés]** correspondant à votre entreprise. Chaque recommandation comprend une brève explication de sa pertinence. Pour renseigner l’objectif, sélectionnez une recommandation. Pour parcourir l’ensemble complet des recommandations, sélectionnez **[!UICONTROL Afficher tout]** ou saisissez votre propre objectif. Vous pouvez également choisir dans la liste **[!UICONTROL Objectifs populaires]**.
+1. Sélectionnez l&#39;un des **[!UICONTROL objectifs recommandés]** correspondant à votre entreprise. Chaque recommandation comprend une brève explication de sa pertinence. Pour renseigner l’objectif, sélectionnez une recommandation. Pour parcourir l’ensemble complet des recommandations, sélectionnez **[!UICONTROL Afficher tout]** ou saisissez votre propre objectif. Vous pouvez également choisir parmi les **[!UICONTROL Objectifs populaires]**.
 1. Continuez vers le ciblage.
 
 Indiquez un résultat spécifique dans l’objectif. Par exemple, saisissez `Book a 15-minute discovery call with marketing leaders evaluating campaign automation` au lieu de `Promote campaign automation`.
@@ -82,9 +82,9 @@ L’IA conserve les exigences de l’objectif exactement dans les points de cont
 
 Les filtres de ciblage définissent les prospects éligibles. Lorsque vous ajoutez des prospects ultérieurement, seuls ceux qui correspondent à ces filtres apparaissent dans la liste de sélection.
 
-Décrivez en langage simple les prospects et les contacts que vous souhaitez joindre dans votre CRM. Par exemple, saisissez `Contacts with open opportunities closing in the next 30 days` ou utilisez une invite d’exemple intégrée pour commencer. [!DNL Adobe Marketo Qualifier] convertit la description en filtres que vous pouvez réviser et modifier avant d’enregistrer. Si une partie de la description ne peut pas être convertie en filtre, elle est marquée de sorte que vous puissiez examiner la condition plutôt que de l’exclure sans le savoir.
+Décrivez en langage simple les prospects et les contacts que vous souhaitez joindre dans votre CRM. Par exemple, saisissez `Contacts with open opportunities closing in the next 30 days` ou utilisez une invite d’exemple intégrée pour commencer. [!DNL Adobe Marketo Qualifier] convertit la description en filtres que vous pouvez réviser et modifier avant d&#39;enregistrer. Si une partie de la description ne peut pas être convertie en filtre, elle est marquée de sorte que vous puissiez examiner la condition plutôt que de l’exclure sans le savoir.
 
-Le créateur de filtres utilise la même expérience que les filtres [Marketing Highhighlight](prospects.md#filter-by-marketing-highlights) de la page Prospects. Utilisez-le pour ajouter, modifier ou effacer des conditions.
+Le créateur de filtres utilise la même expérience que les [filtres de mises en évidence marketing](prospects.md#filter-by-marketing-highlights) sur la page Prospects. Utilisez-le pour ajouter, modifier ou effacer des conditions.
 
 1. Passez en revue les filtres générés à partir de votre description ou sélectionnez un filtre pour ajouter manuellement une condition.
 1. Choisissez l’opérateur et saisissez ou sélectionnez les valeurs de chaque condition.
@@ -94,20 +94,23 @@ Le créateur de filtres utilise la même expérience que les filtres [Marketing 
 
 Le ciblage peut utiliser le type d’activité, le score, l’évaluation et d’autres attributs disponibles. Combinez des critères avec [!DNL AND] ou [!DNL OR] et utilisez des opérateurs tels que égal à, contient, supérieur à, inférieur à et entre.
 
-Chaque filtre des listes **[!UICONTROL Leads]** et **[!UICONTROL Contacts]** peut être utilisé dans le ciblage, y compris les champs de compte, les champs d’opportunité, le statut du workflow sortant et les catégories de contact telles que **[!UICONTROL Mes contacts d’opportunité]**. Les administrateurs sélectionnent les champs CRM pouvant être filtrés dans le [mapping entrant](integrations.md#map-crm-fields-inbound-mapping).
+Chaque filtre des listes **[!UICONTROL Leads]** et **[!UICONTROL Contacts]** peut être utilisé dans le ciblage, y compris les champs de compte, les champs d’opportunité, le statut du workflow sortant et les catégories de contact telles que **[!UICONTROL Mes contacts d’opportunité]**. Les administrateurs choisissent les champs CRM filtrables dans le [mappage entrant](integrations.md#map-crm-fields-inbound-mapping).
 
-Tous les filtres de ciblage sont enregistrés avec le workflow et appliqués automatiquement lorsque vous ajoutez des prospects. [Suggestions d’agent](tasks.md#agent-suggestions) utilisez le même ensemble complet de filtres afin que les prospects recommandés correspondent à vos critères de ciblage.
+Tous les filtres de ciblage sont enregistrés avec le workflow et appliqués automatiquement lorsque vous ajoutez des prospects. [Les suggestions d’agent](tasks.md#agent-suggestions) utilisent le même ensemble complet de filtres. Les prospects recommandés correspondent donc à vos critères de ciblage.
 
-### Inscrire automatiquement les prospects aux activités marketing
+### Obtenir des recommandations à partir des points forts du marketing {#automatically-enroll-prospects-from-marketing-highlights}
 
-Un workflow sortant peut évaluer l’activité des points forts marketing en direct par rapport à ses critères de ciblage. Lorsque l’activité correspond, [!DNL Marketo Qualifier] résout le propriétaire du CRM du prospect par e-mail et l’inscrit uniquement dans un workflow éligible qui appartient à ce représentant.
+Un workflow sortant peut évaluer les leads et l’activité à partir des points forts marketing par rapport à ses critères de ciblage. Envoyez des prospects à partir d’un déclencheur ou d’une campagne intelligente par lots avec l’étape de flux **[!UICONTROL Envoyer à Marketo Qualifier]** dans [!DNL Marketo Engage]. Voir [Configurer les points forts marketing](marketing-highlights-setup.md).
 
-L’inscription automatique suit cette séquence :
+Lorsque les critères correspondent, [!DNL Marketo Qualifier] résout le propriétaire du prospect à partir de Salesforce ou Microsoft Dynamics 365 et recommande le prospect uniquement à ce représentant. Les leads ne sont pas inscrits automatiquement.
+
+Les recommandations s’enchaînent comme suit :
 
 1. Un représentant définit les critères de ciblage du workflow.
-1. L’activité Live [!DNL Marketo] arrive pour un prospect.
-1. [!DNL Marketo Qualifier] résout le propriétaire du prospect à partir de Salesforce ou Microsoft Dynamics et évalue l’activité par rapport aux workflows éligibles du propriétaire.
-1. Lorsque les critères correspondent, le prospect est inscrit et la diffusion commence.
+1. Un prospect arrive dans les points forts marketing d’une campagne dynamique Marketo Engage.
+1. Marketo Qualifier fait correspondre le prospect à son propriétaire CRM et évalue le prospect et l’activité par rapport aux workflows éligibles du propriétaire.
+1. Lorsque les critères correspondent, le propriétaire reçoit une recommandation dans **[!UICONTROL Tâches]** > **[!UICONTROL Suggestions d’agent]**.
+1. Le propriétaire examine le prospect recommandé et les e-mails générés, puis [approuve et inscrit le prospect](#approve-and-enroll-prospects) avant le début de la diffusion.
 
 Si un autre représentant contacte déjà le prospect, [!DNL Marketo Qualifier] affiche un avertissement avant le début de la diffusion en double.
 
@@ -125,7 +128,7 @@ La saisie d’une barre oblique `/` affiche la liste des jetons définis que vou
 
 #### Régénérer la cadence
 
-Si la cadence ne vous convient pas, sélectionnez **[!UICONTROL Régénérer]** et saisissez une instruction d’affinement. Par exemple :
+Si la cadence ne vous convient pas, sélectionnez **[!UICONTROL Régénérer]** et saisissez une instruction d&#39;affinement. Par exemple :
 
 * `Use three touchpoints across two weeks`
 * `Lead with an executive briefing offer in the first email`
@@ -133,11 +136,11 @@ Si la cadence ne vous convient pas, sélectionnez **[!UICONTROL Régénérer]** 
 
 L’IA réécrit la cadence complète en fonction de vos instructions. Pour ajuster un point de contact d’e-mail, modifiez son invite au lieu de générer à nouveau la cadence entière.
 
-Définissez un délai du point de contact en jours, heures et minutes. Définissez les jours, heures et minutes à `0` pour envoyer le point de contact sans attendre après l’inscription ou l’achèvement du point de contact précédent. Utilisez un délai plus long pour espacer les points de contact ultérieurs au cours de la cadence.
+Définissez un délai du point de contact en jours, heures et minutes. Définissez les jours, heures et minutes sur `0` pour envoyer le point de contact sans attente après l’inscription ou l’achèvement du point de contact précédent. Utilisez un délai plus long pour espacer les points de contact ultérieurs au cours de la cadence.
 
 #### Utiliser le Centre de connaissances dans les invites
 
-Si votre entreprise a créé un playbook [Centre de connaissances](admin-settings.md#knowledge-center), reportez-vous à celui-ci dans l’invite. Nommez le document et décrivez le contexte à utiliser. Par exemple, saisissez `Use the ABC positioning guide from the Knowledge Center and focus on the security value proposition`.
+Si votre organisation a créé un playbook [Centre de connaissances](admin-settings.md#knowledge-center), reportez-vous à celui-ci dans l’invite. Nommez le document et décrivez le contexte à utiliser. Par exemple, saisissez `Use the ABC positioning guide from the Knowledge Center and focus on the security value proposition`.
 
 Lorsque la cadence et les invites sont prêtes, passez aux paramètres.
 
@@ -147,27 +150,27 @@ Affinez les invites de point de contact avant de générer les e-mails de prospe
 
 La section **[!UICONTROL Paramètres]** contrôle le fonctionnement du workflow sortant.
 
-![&#x200B; Panneau Paramètres &#x200B;](assets/create-workflow-settings.png){width="800" zoomable="yes"}
+![Panneau Paramètres](assets/create-workflow-settings.png){width="800" zoomable="yes"}
 
 1. Vérifiez le **[!UICONTROL nom du workflow sortant]** et modifiez-le si nécessaire.
-1. Dans **[!UICONTROL Nombre maximal de prospects par workflow sortant]**, confirmez le nombre maximal de prospects que le workflow sortant peut gérer en même temps.
-1. Définissez la **[!UICONTROL fenêtre d’envoi]** pour les heures pendant lesquelles les e-mails sortants sont autorisés à être envoyés.
+1. Dans **[!UICONTROL Nombre maximal de prospects par workflow sortant]**, confirmez le nombre maximal de prospects que le workflow sortant peut gérer à la fois.
+1. Définissez la **[!UICONTROL fenêtre d’envoi]** pour les heures pendant lesquelles l’envoi de courriers électroniques sortants est autorisé.
 1. Sélectionnez les jours de la semaine où les e-mails peuvent être envoyés. Pour éviter les envois de week-end, sélectionnez uniquement les jours de la semaine au lieu d’utiliser un paramètre **[!UICONTROL Ignorer les week-ends]** distinct.
 1. Choisissez si vous souhaitez envoyer pendant les heures les plus actives de chaque prospect.
-1. Pour arrêter automatiquement les points de contact de suivi une fois qu’un prospect a réservé une réunion, activez **[!UICONTROL Pause de la réservation de réunion]**.
-1. Choisissez d’utiliser le fuseau horaire de chaque prospect ou le fuseau horaire du workflow sortant **[!UICONTROL Fuseau horaire]** pour la planification de l’envoi. Si vous utilisez le fuseau horaire du workflow sortant, vérifiez qu’il correspond à votre audience.
-1. Sous **[!UICONTROL Autorisations]**, conservez **[!UICONTROL Privé]** (valeur par défaut) ou sélectionnez **[!UICONTROL Partagé avec tout le monde]**. Pour plus d’informations, voir [Partager un workflow sortant](#share-an-outbound-workflow).
+1. Pour arrêter automatiquement les points de contact de suivi une fois qu’un prospect réserve une réunion, activez **[!UICONTROL Pause de la réservation de réunion]**.
+1. Choisissez d’utiliser le fuseau horaire de chaque prospect ou le fuseau horaire **[!UICONTROL du workflow sortant]** pour le minutage de l’envoi. Si vous utilisez le fuseau horaire du workflow sortant, vérifiez qu’il correspond à votre audience.
+1. Sous **[!UICONTROL Autorisations]**, conservez **[!UICONTROL Privé]** (valeur par défaut) ou sélectionnez **[!UICONTROL Partagé avec tout le monde]**. Pour plus d&#39;informations, consultez [Partager un workflow sortant](#share-an-outbound-workflow).
 1. Sélectionnez **[!UICONTROL Enregistrer et ajouter des prospects]** pour ouvrir la vue de sélection des prospects.
 
-Pour rétablir les valeurs par défaut de la fenêtre d’envoi, du fuseau horaire, des jours, des règles de suivi et d’absence du bureau, de la visibilité et de la cadence des suggestions, activez **[!UICONTROL Réinitialiser aux paramètres par défaut]**. Le nom du workflow sortant reste inchangé.
+Pour rétablir la fenêtre d&#39;envoi, le fuseau horaire, les jours, les règles de suivi et d&#39;absence du bureau, la visibilité et la cadence des suggestions à leurs valeurs par défaut, activez **[!UICONTROL Réinitialiser les paramètres par défaut]**. Le nom du workflow sortant reste inchangé.
 
-Un administrateur configure globalement le pied de page d’opt-out, qui s’applique aux e-mails sortants indépendamment des paramètres du workflow sortant. Voir [&#x200B; Configuration du processus d’opt-out global des e-mails](integrations.md#configure-global-email-opt-out).
+Un administrateur configure globalement le pied de page d’opt-out, qui s’applique aux e-mails sortants indépendamment des paramètres du workflow sortant. Voir [Configuration du processus d’opt-out global des e-mails](integrations.md#configure-global-email-opt-out).
 
 ### Ajouter des prospects et commencer la génération d’e-mails {#step-5-add-prospects-and-start-email-generation}
 
 Après l’enregistrement, ajoutez les prospects à partir de la vue de sélection. Les filtres de ciblage que vous avez configurés sont appliqués.
 
-Vous pouvez également ajouter des prospects à un workflow sortant existant à partir d’une liste [Audience intelligente (Beta)](smart-audience.md#add-leads-to-an-outbound-workflow). Passez en revue les prospects et le workflow sélectionnés avant de confirmer. L’ajout de prospects ne remplace pas les étapes de révision et d’approbation des e-mails décrites ci-dessous.
+Vous pouvez également ajouter des prospects à un workflow sortant existant à partir d’une [liste d’audiences intelligentes (Beta)](smart-audience.md#add-leads-to-an-outbound-workflow). Passez en revue les prospects et le workflow sélectionnés avant de confirmer. L’ajout de prospects ne remplace pas les étapes de révision et d’approbation des e-mails décrites ci-dessous.
 
 1. Passez en revue la liste.
 
@@ -177,37 +180,37 @@ Vous pouvez également ajouter des prospects à un workflow sortant existant à 
 1. Sélectionnez des prospects à l’aide des cases à cocher.
 1. Pour commencer la génération d’e-mails par prospect, sélectionnez **[!UICONTROL Suivant : vérifier les points de contact]**.
 
-L’IA génère un e-mail personnalisé pour chaque prospect et point de contact d’e-mail sélectionné. Les points de contact Phone et LinkedInMail restent des étapes planifiées. Pour continuer à travailler pendant la génération, sélectionnez **[!UICONTROL Notifier lorsque prêt]**.
+L’IA génère un e-mail personnalisé pour chaque prospect et point de contact d’e-mail sélectionné. Les points de contact Phone et LinkedInMail restent des étapes planifiées. Pour continuer à travailler pendant la génération, sélectionnez **[!UICONTROL Notifier lorsque vous êtes prêt]**.
 
 Pour chaque prospect, l’IA associe l’invite de point de contact aux données de personne et de compte, à l’historique d’engagement et aux actualités récentes afin de produire une ligne d’objet et un corps.
 
-Les e-mails générés utilisent toutes les données supplémentaires enregistrées sur un prospect, y compris les champs personnalisés [importés avec le prospect](prospects.md#build-your-prospect-list), afin que les brouillons soient plus pertinents. Il n’existe pas de liste fixe de champs pris en charge et les champs nouveaux ou personnalisés fonctionnent sans configuration supplémentaire. L’IA utilise ces données lorsqu’elles sont pertinentes ; si un prospect ne dispose pas de données supplémentaires, la génération d’e-mails fonctionne comme auparavant.
+Les e-mails générés utilisent toutes les données supplémentaires enregistrées sur un prospect, y compris les [champs personnalisés importés avec le prospect](prospects.md#build-your-prospect-list). Les brouillons sont donc plus pertinents. Il n’existe pas de liste fixe de champs pris en charge et les champs nouveaux ou personnalisés fonctionnent sans configuration supplémentaire. L’IA utilise ces données lorsqu’elles sont pertinentes ; si un prospect ne dispose pas de données supplémentaires, la génération d’e-mails fonctionne comme auparavant.
 
 Les e-mails peuvent également être générés dans la langue du prospect, avec des salutations correctes, des expressions naturelles et un ton professionnel approprié. Les langues prises en charge sont le français, l’allemand, l’espagnol, etc.
 
 ## Consulter et affiner les e-mails générés
 
-Une fois la génération terminée, la vue détaillée du workflow sortant vous invite à consulter les brouillons. [!DNL Marketo Qualifier] n’envoie pas d’e-mail tant que vous ne l’avez pas approuvé.
+Une fois la génération terminée, la vue détaillée du workflow sortant vous invite à consulter les brouillons. [!DNL Marketo Qualifier] n&#39;envoie pas d&#39;e-mail tant que vous ne l&#39;avez pas approuvé.
 
-Avant qu’un brouillon ne soit examiné, [!DNL Marketo Qualifier] le vérifie par rapport aux directives de qualité. En cas d’échec, le brouillon est réécrit à l’aide de commentaires spécifiques et vérifié à nouveau. Les mêmes directives guident le premier brouillon, de sorte que la plupart des e-mails y répondent lors de la première passe. Ces contrôles permettent de garantir que :
+Avant qu&#39;un brouillon ne soit soumis à révision, [!DNL Marketo Qualifier] le vérifie par rapport aux directives de qualité. En cas d’échec, le brouillon est réécrit à l’aide de commentaires spécifiques et vérifié à nouveau. Les mêmes directives guident le premier brouillon, de sorte que la plupart des e-mails y répondent lors de la première passe. Ces contrôles permettent de garantir que :
 
 * Le corps de l’e-mail contient uniquement le message pour le prospect, sans notes internes, raisonnement ni références sources.
 * Une demande de réunion s’affiche uniquement lorsque votre calendrier est connecté dans [Paramètres de profil](profile-settings.md), qu’un lien de réservation est disponible et que l’invite de point de contact demande une demande de réunion.
 * Les listes à puces sont correctement formatées.
 * L’e-mail évite les modèles courants qui sonnent à l’IA, notamment les tirets, les listes de trois utilisés pour le rythme, le phrasé « pas seulement X, mais Y » et les clichés surutilisés.
 
-Vous révisez, modifiez et approuvez toujours chaque e-mail avant son envoi. Le raisonnement, les modifications directes et l’**[!UICONTROL génération à l’aide de l’IA]** fonctionnent comme auparavant.
+Vous révisez, modifiez et approuvez toujours chaque e-mail avant son envoi. Le raisonnement, les modifications directes et **[!UICONTROL Générer avec l’IA]** fonctionnent comme auparavant.
 
 1. Dans la vue détaillée du workflow sortant, sélectionnez **[!UICONTROL Vérifier les brouillons]** dans la bannière.
 1. L’étape **[!UICONTROL Vérifier les points de contact]** comporte deux onglets :
-   * **[!UICONTROL Prêt pour la révision]** : les e-mails dont la génération est terminée.
-   * **[!UICONTROL Génération]** : les e-mails en cours d’écriture.
+   * **[!UICONTROL Prêt pour la révision]**—E-mails dont la génération est terminée.
+   * **[!UICONTROL Génération en cours]**—E-mails en cours d&#39;écriture.
 1. Pour charger les points de contact d’un prospect sur la droite, sélectionnez son nom dans la liste de gauche.
 1. Pour développer un point de contact et lire l’objet et le corps complets, utilisez son chevron (**>**).
 
 ### Lire le raisonnement de l’IA
 
-Pour chaque e-mail généré, la section **[!UICONTROL REASONING]** explique comment l’IA a conçu ce message, y compris les signaux, les attributs et les sources qui ont façonné le contenu et le call to action. Passez en revue ces informations et validez la personnalisation avant d’approuver.
+Pour chaque e-mail généré, le **[!UICONTROL Raisonnement]** explique comment l’IA a conçu ce message, y compris les signaux, les attributs et les sources qui ont façonné le contenu et le call to action. Passez en revue ces informations et validez la personnalisation avant d’approuver.
 
 ### Modifier directement les e-mails
 
@@ -219,9 +222,9 @@ Pour les petits changements de libellé ou de ton :
 
 ### Affiner les e-mails avec l’IA
 
-Pour les modifications structurelles ou d’accentuation, utilisez **[!UICONTROL Générer avec l’IA]**. L’IA réécrit l’email tout en conservant son contexte de personnalisation.
+Pour les modifications structurelles ou de mise en évidence, utilisez **[!UICONTROL Générer avec l’IA]**. L’IA réécrit l’email tout en conservant son contexte de personnalisation.
 
-1. Dans l’éditeur d’email, sélectionnez **[!UICONTROL Générer avec l’IA]**.
+1. Dans l’éditeur d’e-mail, sélectionnez **[!UICONTROL Générer avec AI]**.
 
 1. Saisissez une instruction claire, par exemple :
    * `Make it shorter and more direct. Keep it under 100 words.`
@@ -239,17 +242,17 @@ Pour les modifications structurelles ou d’accentuation, utilisez **[!UICONTROL
 La validation active le rythme d’un prospect. Le système n’envoie pas d’e-mails à un prospect tant que vous ne l’avez pas approuvé et inscrit.
 
 1. Dans la liste de gauche des prospects, sélectionnez les prospects dont vous avez vérifié les e-mails et qui sont prêts à envoyer.
-1. Sélectionnez **[!UICONTROL Approuver et inscrire les prospects]** dans le coin inférieur droit.
+1. Sélectionnez **[!UICONTROL Approuver et inscrire des prospects]** dans le coin inférieur droit.
 
-Les e-mails approuvés sont envoyés en fonction des jours sélectionnés du workflow sortant, de la fenêtre d’envoi, de l’option des heures actives et du paramètre de fuseau horaire. Un point de contact à retard nul envoie immédiatement ; un point de contact sur deux suit son retard configuré. Les prospects non approuvés sont toujours dans l’état **[!UICONTROL Prêt pour la révision]**.
+Les e-mails approuvés sont envoyés en fonction des jours sélectionnés du workflow sortant, de la fenêtre d’envoi, de l’option des heures actives et du paramètre de fuseau horaire. Un point de contact à retard nul envoie immédiatement ; un point de contact sur deux suit son retard configuré. Les prospects non approuvés sont toujours dans **[!UICONTROL Prêt pour la révision]**.
 
 ## Partage d’un workflow sortant
 
-Chaque workflow sortant comporte un paramètre **[!UICONTROL Autorisations]**. Les workflows sortants sont **[!UICONTROL privés]** par défaut. Pour mettre un workflow sortant à la disposition de l&#39;équipe, le propriétaire peut sélectionner **[!UICONTROL Partagé avec tout le monde]**.
+Chaque workflow sortant comporte un paramètre **[!UICONTROL Autorisations]**. Les workflows sortants sont **[!UICONTROL privés]** par défaut. Pour rendre un workflow sortant disponible pour l&#39;équipe, le propriétaire peut sélectionner **[!UICONTROL Partagé avec tout le monde]**.
 
 >[!CAUTION]
 >
->Le partage est permanent. Une fois qu’un workflow sortant est défini sur **[!UICONTROL Partagé avec tout le monde]**, il ne peut pas être redéfini sur **[!UICONTROL Privé]**.
+>Le partage est permanent. Une fois qu&#39;un workflow sortant a été défini sur **[!UICONTROL Partagé avec tout le monde]**, il ne peut plus être redéfini sur **[!UICONTROL Privé]**.
 
 Sur un workflow sortant partagé, les coéquipiers peuvent inscrire leurs propres prospects. Chaque personne ne peut gérer ou suspendre que les prospects auxquels elle est inscrite, y compris lors de l’utilisation d’actions en masse. Le propriétaire du workflow sortant peut seul modifier les paramètres au niveau du plan, tels que la fenêtre d’envoi et le fuseau horaire. Ces paramètres sont en lecture seule pour les coéquipiers. Pour modifier les points de contact sur un workflow sortant en cours d’exécution, dupliquez-le et modifiez la copie.
 
@@ -257,12 +260,12 @@ Lorsque vous inscrivez des prospects à un workflow sortant partagé, choisissez
 
 Utilisez ces filtres pour que les workflows sortants partagés et les résultats restent ciblés :
 
-* Dans **[!UICONTROL Prospects engagés]** et **[!UICONTROL Performances]**, utilisez **[!UICONTROL Inscrit par]** pour filtrer les prospects par la personne qui les a inscrits. Le filtre correspond par défaut aux prospects que vous avez inscrits.
-* Sur l’onglet **[!UICONTROL Parcourir]**, utilisez le filtre de partage pour sélectionner **[!UICONTROL Partagé par moi]**, **[!UICONTROL Partagé avec moi]**, **[!UICONTROL Privé]** ou **[!UICONTROL Tout]**.
+* Sur **[!UICONTROL les prospects engagés]** et **[!UICONTROL les performances]**, utilisez **[!UICONTROL Inscrit par]** pour filtrer les prospects par la personne qui les a inscrits. Le filtre correspond par défaut aux prospects que vous avez inscrits.
+* Sur l’onglet **[!UICONTROL Parcourir]**, utilisez le filtre de partage pour sélectionner **[!UICONTROL Partagé par moi]**, **[!UICONTROL Partagé avec moi]**, **[!UICONTROL Privé]** ou **[!UICONTROL Tous]**.
 
 ## Vérifier et envoyer les brouillons de réponses de l’IA
 
-Lorsqu’un prospect répond à un e-mail de workflow sortant, vous pouvez vérifier, modifier et envoyer un brouillon de réponse de l’IA directement depuis la vue **[!UICONTROL Prospects engagés]** du workflow, sans passer à Tâches. Pour savoir comment le brouillon utilise le contexte de conversation et quels messages nécessitent une réponse personnelle, voir [Répondre à un prospect avec une suggestion d’agent](tasks.md#reply-to-a-prospect-with-an-agent-suggestion).
+Lorsqu’un prospect répond à un e-mail de workflow sortant, vous pouvez vérifier, modifier et envoyer un brouillon de réponse de l’IA directement à partir de la vue **[!UICONTROL Prospects engagés]** du workflow sans passer aux Tâches. Pour savoir comment le brouillon utilise le contexte de conversation et quels messages nécessitent une réponse personnelle, consultez [Répondre à un prospect avec une suggestion d&#39;agent](tasks.md#reply-to-a-prospect-with-an-agent-suggestion).
 
 1. Ouvrez le workflow sortant et sélectionnez **[!UICONTROL Prospects engagés]**.
 1. Sélectionnez la balise **[!UICONTROL Réponse du brouillon de l’IA à réviser]** en regard d’un prospect.
@@ -275,20 +278,20 @@ Lorsqu’un prospect répond à un e-mail de workflow sortant, vous pouvez véri
 
    Une confirmation s’affiche après l’une des actions.
 
-Pour ouvrir la conversation e-mail complète, sélectionnez **[!UICONTROL Afficher le thread]**.
+Pour ouvrir la conversation par e-mail complète, sélectionnez **[!UICONTROL Afficher le thread]**.
 
-Chaque brouillon affiche son statut : **[!UICONTROL Révision en attente]**, **[!UICONTROL Envoyé]**, **[!UICONTROL Rejeté]** ou **[!UICONTROL Annulé]**. Seul le propriétaire du prospect peut approuver ou rejeter un brouillon. S’il n’est pas possible d’agir sur un brouillon, les boutons ne sont pas disponibles et un message en explique la raison.
+Chaque brouillon affiche son statut : **[!UICONTROL En attente de révision]**, **[!UICONTROL Envoyé]**, **[!UICONTROL Rejeté]** ou **[!UICONTROL Annulé]**. Seul le propriétaire du prospect peut approuver ou rejeter un brouillon. S’il n’est pas possible d’agir sur un brouillon, les boutons ne sont pas disponibles et un message en explique la raison.
 
 ## Gestion des réponses d’absence du bureau
 
 Lorsqu’un prospect répond avec un message d’absence du bureau, le workflow sortant le gère automatiquement.
 
 * **Reprise automatique** : activé par défaut. Si la réponse d’absence du bureau comprend une date de retour, le workflow sortant reprend le rythme à cette date. Si aucune date de retour n’est indiquée, le workflow sortant reprend après une mémoire tampon de reprise que votre équipe peut configurer.
-* **Options manuelles** : un rep peut toujours sélectionner **[!UICONTROL Reprendre maintenant]** ou planifier une date de reprise spécifique. Voir [&#x200B; Gestion des workflows sortants existants &#x200B;](#manage-existing-outbound-workflows).
+* **Options manuelles** : un représentant peut toujours sélectionner **[!UICONTROL Reprendre maintenant]** ou planifier une date de reprise spécifique. Voir [Gestion des workflows sortants existants](#manage-existing-outbound-workflows).
 
 ### Demandes d’opt-out dans les réponses
 
-Lorsqu’un prospect répond avec une demande claire de cesser de recevoir des e-mails, comme « veuillez arrêter de m’envoyer des e-mails », « désabonnez-vous », « supprimez-moi de cette liste » ou « retirez-moi de votre liste », [!DNL Marketo Qualifier] marque automatiquement le prospect comme étant désabonné. Il s’agit du même statut et du même badge **[!UICONTROL Opt-out]** que celui utilisé pour sélectionner le lien d’opt-out. Aucun autre point de contact n’est envoyé. Toute mise à jour du statut du CRM configuré fonctionne comme pour un lien d’opt-out.
+Lorsqu&#39;un prospect répond avec une demande claire de cesser de recevoir des e-mails, comme « veuillez arrêter de m&#39;envoyer des e-mails », « désabonner », « me retirer de cette liste » ou « retirer mon nom de votre liste », [!DNL Marketo Qualifier] marque automatiquement le prospect comme étant désabonné. Il s’agit du même statut et du même badge **[!UICONTROL Opt-out]** que la sélection du lien d’opt-out, et aucun autre point de contact n’est envoyé. Toute mise à jour du statut du CRM configuré fonctionne comme pour un lien d’opt-out.
 
 Seules les requêtes claires sont comptabilisées. Par exemple, la mention « Je ne suis pas la bonne personne » ou « Pas en ce moment » est traitée comme n’importe quelle autre réponse, et non comme un droit d’opposition. Aucune configuration n’est nécessaire ; les désinscriptions en réponse fonctionnent avec le lien d’exclusion configuré dans [Paramètres d’administration](admin-settings.md#configure-global-email-opt-out).
 
@@ -296,9 +299,9 @@ Seules les requêtes claires sont comptabilisées. Par exemple, la mention « Je
 
 Vous pouvez dupliquer un workflow sortant que vous avez créé ou qui est partagé avec vous. Dupliquez-le à partir de la liste des workflows sortants de l’onglet **[!UICONTROL Parcourir]** ou à partir de la vue détaillée du workflow.
 
-La copie comprend l’objectif, le ciblage, les points de contact et les paramètres d’origine, mais pas ses prospects. La copie commence en tant que **[!UICONTROL brouillon]** avec des autorisations **[!UICONTROL privées]** afin que vous puissiez la réviser et la modifier avant de l’ajouter aux prospects ou de la partager. Le workflow d’origine et ses prospects ne sont pas affectés.
+La copie comprend l’objectif, le ciblage, les points de contact et les paramètres d’origine, mais pas ses prospects. La copie commence en tant que **[!UICONTROL brouillon]** avec des autorisations **[!UICONTROL privées]**, afin que vous puissiez la réviser et la modifier avant de l’ajouter ou de la partager. Le workflow d’origine et ses prospects ne sont pas affectés.
 
-Pour modifier les points de contact d’un workflow sortant en cours d’exécution, dupliquez-le et modifiez la copie. Ajoutez des prospects à la copie ; les prospects déjà inscrits à l’original continuent à courir sans interruption. Chaque workflow possède ses propres résultats dans [Performances sortantes](performance.md).
+Pour modifier les points de contact d’un workflow sortant en cours d’exécution, dupliquez-le et modifiez la copie. Ajoutez des prospects à la copie ; les prospects déjà inscrits à l’original continuent à courir sans interruption. Chaque workflow a ses propres résultats en [Performances sortantes](performance.md).
 
 ## Gestion des workflows sortants existants
 
@@ -306,28 +309,28 @@ Sur la page **[!UICONTROL Workflows sortants]**, l’onglet **[!UICONTROL Parcou
 
 ## Boîte d’envoi d’e-mail
 
-La [boîte d’envoi d’e-mail](email-outbox.md) répertorie les e-mails automatisés envoyés en votre nom et les réponses.
+La [boîte d&#39;envoi d&#39;e-mails](email-outbox.md) répertorie les e-mails automatisés envoyés en votre nom et les réponses.
 
 ## Réservation de réunion
 
 Lorsque vous connectez votre calendrier, Marketo Qualifier génère un lien de réservation personnel que les prospects peuvent utiliser pour planifier des heures avec vous.
 
-* **Liens de réservation**—Configurez la connexion et la disponibilité de votre calendrier dans [Paramètres du profil](profile-settings.md). Ajoutez le lien de réservation à votre signature d’e-mail afin qu’il apparaisse dans les e-mails sortants.
-* **Placement de cadence** : Marketo Qualifier insère votre lien de réservation aux points pertinents d’une cadence. Vous pouvez modifier son emplacement.
+* **Liens de réservation**—Configurez votre connexion au calendrier et votre disponibilité dans [Paramètres de profil](profile-settings.md). Ajoutez le lien de réservation à votre signature d’e-mail afin qu’il apparaisse dans les e-mails sortants.
+* **Placement de cadence**—Marketo Qualifier insère votre lien de réservation aux points pertinents d’une cadence. Vous pouvez modifier son emplacement.
 * **Pause de la réservation** : lorsqu’un prospect réserve une réunion, **[!UICONTROL Pause de la réservation de la réunion]** arrête les autres suivis. Voir [Étape 4 : Configurer les paramètres de workflow sortant](#step-4-configure-outbound-workflow-settings).
 
 Suivez les résultats de la réservation sur la page [Performances sortantes](performance.md).
 
 ## Bonnes pratiques relatives au workflow sortant
 
-* **Définissez un objectif spécifique.** Le ciblage, la cadence et les e-mails dérivent tous de l’objectif . Indiquez le résultat que vous souhaitez que le workflow sortant atteigne.
+* **Définir un objectif spécifique.** Le ciblage, la cadence et les e-mails dérivent tous de l’objectif . Indiquez le résultat que vous souhaitez que le workflow sortant atteigne.
 * **Finalisez les invites de point de contact avant la génération par prospect.** Après la génération en bloc, les modifications sont généralement apportées un prospect à la fois.
-* **Utiliser le raisonnement comme contrôle de qualité.** Si le mauvais signal est mis en évidence ou si un signal approprié est manquant, modifiez l’e-mail ou révisez l’invite de point de contact et régénérez la cadence.
-* **Faire correspondre l’outil d’édition à la modification.** Utiliser des modifications directes du libellé et du ton. Utilisez **[!UICONTROL Générer avec l’IA]** pour restructurer ou recadrer.
+* **Utilisez le raisonnement comme contrôle de qualité.** Si le mauvais signal est mis en évidence ou si un signal approprié est manquant, modifiez l’e-mail ou révisez l’invite de point de contact et régénérez la cadence.
+* **Faire correspondre l&#39;outil d&#39;édition à la modification.** Utiliser des modifications directes du libellé et du ton. Utilisez **[!UICONTROL Générer avec l’IA]** pour restructurer ou recadrer.
 * **Approuver uniquement ce que vous avez révisé.** Développez les points de contact, lisez le contenu et affinez-les si nécessaire avant l’inscription.
 
 >[!MORELIKETHIS]
 >
 >* [Tâches](tasks.md)
->* [&#x200B; Centre de connaissances &#x200B;](admin-settings.md#knowledge-center)
->* [Performance sortante](performance.md)
+>* [Centre De Connaissances](admin-settings.md#knowledge-center)
+>* [Performances sortantes](performance.md)

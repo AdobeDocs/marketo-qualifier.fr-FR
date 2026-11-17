@@ -25,9 +25,9 @@ level_v2:
 topic_v2:
   - id: df401a2a-327d-468c-a5e4-b7b7ccd071a0
     internal-label: Data integration
-source-git-commit: df256cf271296b82fab2ed10725a0d6bd165e05b
+source-git-commit: adcfe279f38ca319589612820351c48af750bad9
 workflow-type: tm+mt
-source-wordcount: '1530'
+source-wordcount: '1517'
 ht-degree: 1%
 ---
 
@@ -186,7 +186,7 @@ Lorsque la synchronisation des activités est désactivée, Marketo Qualifier co
 
 Les points forts marketing permettent aux représentants de trouver et de classer les prospects par engagement [!DNL Marketo] en direct, tel que les ouvertures d’e-mail et les clics. Voir [Filtrer par points forts marketing](prospects.md#filter-by-marketing-highlights).
 
-Un administrateur effectue une configuration unique qui connecte [!DNL Marketo] à Marketo Qualifier pour l’organisation et le sandbox appropriés. La configuration couvre la création d’informations d’identification d’API dans le Adobe Developer Console, la configuration d’un webhook dans [!DNL Marketo] et l’ajout de ce webhook à un déclencheur Smart Campaign. Voir [Configurer les points forts marketing](marketing-highlights-setup.md) pour obtenir des instructions complètes.
+Ajoutez l’étape de flux **[!UICONTROL Envoyer à Marketo Qualifier]** à un déclencheur ou à une campagne intelligente par lots dans [!DNL Marketo Engage] pour envoyer des leads qualifiés, sans webhook ni informations d’identification d’API à configurer. Voir [Configurer les points forts marketing](marketing-highlights-setup.md) pour connaître les conditions préalables et les étapes.
 
 Les points forts marketing sont disponibles dans toutes les régions de production : Amérique du Nord, EMEA et Australie.
 

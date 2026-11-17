@@ -9,15 +9,16 @@ product_v2:
 role_v2:
   - id: b69b2659-1057-424e-8fc5-ed9e016dc554
     internal-label: User
-source-git-commit: f7b2d254601b6dd9a00513dae850ae22a5480b87
+source-git-commit: adcfe279f38ca319589612820351c48af750bad9
 workflow-type: tm+mt
-source-wordcount: '768'
+source-wordcount: '821'
 ht-degree: 10%
 ---
 # Notes de mise à jour d’[!DNL Adobe Marketo Qualifier]
 
 ## Version de novembre 2026
 
+* Envoyez des prospects de [!DNL Marketo Engage] à [!DNL Marketo Qualifier] en ajoutant l’étape de flux **[!UICONTROL Envoyer à Marketo Qualifier]** à n’importe quel déclencheur ou campagne dynamique par lots, sans webhook ni informations d’identification d’API à configurer. Les leads qui correspondent à un workflow sortant sont recommandés à leur propriétaire pour révision. [En savoir plus](marketing-highlights-setup.md).
 * Décrivez en langage clair les personnes que vous souhaitez cibler et transformez-les en filtres de prospect et de contact CRM, utilisez chaque filtre de prospects et de contacts dans le ciblage des workflows sortants et prévisualisez les prospects correspondants avant d’enregistrer. [En savoir plus](outbound-workflows.md#step-2-configure-targeting-filters).
 * Filtrez les prospects par plusieurs valeurs à la fois dans les champs de texte tels que l’intitulé de la fonction et l’adresse électronique, avec jusqu’à cinq valeurs par filtre. [En savoir plus](prospects.md#filter-and-find-prospects).
 * Examinez, modifiez et envoyez des réponses de brouillon AI aux réponses des prospects directement à partir d’un workflow sortant, ou rejetez les brouillons inadaptés. [En savoir plus](outbound-workflows.md#review-and-send-ai-draft-replies).
@@ -43,7 +44,7 @@ Cette version comprend les éléments suivants :
 
 * Affichez [!DNL Marketo Sales Insights] et les données agentic dans le plug-in CRM incorporé et ajoutez des prospects à [!DNL Marketo Qualifier]. [En savoir plus](admin-settings.md#crm-mcp-and-the-embedded-plugin).
 * Hiérarchisez les prospects CRM avec les meilleurs résultats, ma liste de surveillance, l’activité web, l’engagement par e-mail et l’activité de webinaire. [En savoir plus](admin-settings.md#prioritize-leads-in-the-crm-plugin).
-* Inscrivez automatiquement les prospects aux workflows sortants lorsque leur activité [!DNL Marketo] active correspond aux critères du workflow. [En savoir plus](home.md#automatically-enroll-prospects-from-marketing-highlights).
+* Obtenez des recommandations pour les prospects dont l&#39;activité [!DNL Marketo] correspond aux critères de ciblage d&#39;un workflow sortant. Le représentant propriétaire examine et approuve les prospects avant l’inscription et la diffusion. [En savoir plus](outbound-workflows.md#automatically-enroll-prospects-from-marketing-highlights).
 * Passez en revue le contexte du prospect, exportez la liste des prospects et affichez les résumés de personne IA sur [!DNL Marketo Optimizer] instances Prime et Ultimate. [En savoir plus](prospects.md#review-prospect-context-and-export-the-list).
 * Examinez et approuvez les e-mails de prospects générés provenant de la file d’attente des tâches et répondez avec des suggestions d’agent pendant un workflow sortant. [En savoir plus](tasks.md).
 

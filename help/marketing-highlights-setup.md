@@ -1,6 +1,6 @@
 ---
 title: Configurer les points forts marketing
-description: Découvrez comment connecter Marketo à Adobe Marketo Qualifier afin que les représentants puissent afficher et filtrer les prospects par activité de Marketo en direct dans les faits saillants marketing.
+description: Découvrez comment envoyer des prospects de Marketo Engage vers Marketo Qualifier à l’aide d’une étape de flux de campagne intelligente et obtenez des recommandations de points forts marketing à examiner.
 feature: Agentic AI, Sales Insights, Account Journeys
 role: Admin
 product_v2:
@@ -21,42 +21,75 @@ level_v2:
 topic_v2:
   - id: df401a2a-327d-468c-a5e4-b7b7ccd071a0
     internal-label: Data integration
-source-git-commit: fcdc5d36cbb1500cf984e1439291aa8dbf17b72b
+source-git-commit: adcfe279f38ca319589612820351c48af750bad9
 workflow-type: tm+mt
-source-wordcount: '680'
-ht-degree: 3%
+source-wordcount: '1011'
+ht-degree: 2%
 ---
 
 # Configurer les points forts marketing
 
-Faits saillants marketing présente l’activité de [!DNL Marketo] en direct de chaque prospect, comme les ouvertures d’e-mail et les clics, les visites web et les remplissages de formulaires. Cet article explique comment connecter votre instance [!DNL Marketo] afin que l’activité se propage.
+Envoyez des prospects de [!DNL Adobe Marketo Engage] à [!DNL Adobe Marketo Qualifier] en ajoutant l’étape de flux **[!UICONTROL Envoyer à Marketo Qualifier]** à une campagne dynamique. Les représentants voient les prospects et l’activité qui les ont envoyés sur **[!UICONTROL Prospects]** > **[!UICONTROL Faits saillants marketing]**.
+
+L’étape de flux fonctionne avec les deux types de campagnes intelligentes :
+
+* **Les campagnes de déclenchement** envoient l’engagement au fur et à mesure, comme les ouvertures d’e-mail et les clics, les clics sur les liens, les remplissages de formulaires et les visites de pages web.
+* **Les campagnes par lots** envoient les prospects admissibles à chaque exécution de la campagne.
+
+Lorsqu’un prospect correspond aux critères de ciblage d’un workflow sortant, Marketo Qualifier le recommande à son propriétaire dans le CRM connecté. Le représentant propriétaire examine et approuve le prospect avant l’inscription et la sensibilisation. Les leads ne sont pas inscrits automatiquement.
+
+Les points forts marketing sont disponibles dans toutes les régions de production : Amérique du Nord, EMEA et Australie.
+
+## Avant de commencer {#before-you-begin}
+
+Confirmez ces conditions préalables avant d’ajouter l’étape de flux :
+
+* Un administrateur Marketo a activé **[!UICONTROL Envoyer à Marketo Qualifier]** pour votre instance Marketo Engage dans **[!UICONTROL Admin]**.
+* Marketo Qualifier est [connecté à Salesforce ou Microsoft Dynamics 365](getting-started.md#connect-your-crm), de sorte que chaque prospect peut être associé à son propriétaire CRM.
 
 >[!IMPORTANT]
 >
->Pour effectuer cette configuration, vous devez accéder au Adobe Developer Console et à **[!UICONTROL Admin]** dans [!DNL Marketo]. Contactez votre contact Adobe et votre administrateur [!DNL Marketo] pour effectuer les quatre étapes ci-dessous.
+>L’étape de flux **[!UICONTROL Envoyer à Marketo Qualifier]** ne nécessite pas de webhook, d’URL de point d’entrée ou d’informations d’identification d’API. Vous n’avez pas besoin d’accéder au Adobe Developer Console pour l’utiliser. Si l’étape de flux n’est pas disponible, contactez votre administrateur Marketo.
 
-La configuration se compose de quatre parties :
+## Envoyer des leads avec une campagne intelligente {#send-leads-with-a-smart-campaign}
 
-* Partie A : création d’informations d’identification d’API dans le Adobe Developer Console.
-* Partie B : Rassemblez votre point d’entrée et vos identifiants Adobe Marketo Qualifier.
-* Partie C : configuration d’un webhook dans [!DNL Marketo Engage].
-* Partie D : ajout du webhook à un déclencheur de campagne intelligente.
+Utilisez une campagne dynamique existante ou créez-en une pour les prospects et les activités à envoyer.
 
-Une fois la configuration terminée, les utilisateurs voient et filtrent cette activité sur **[!UICONTROL Prospects]** > **[!UICONTROL Caractéristiques marketing]**.
+1. Dans Marketo Engage, ouvrez une campagne intelligente ou sélectionnez **[!UICONTROL Activités marketing]** > **[!UICONTROL Nouveau]** > **[!UICONTROL Campagne intelligente]** pour en créer une.
+1. Dans l’onglet **[!UICONTROL Liste dynamique]**, définissez les prospects admissibles.
 
-## Partie A : création d’informations d’identification d’API {#part-a-create-api-credentials}
+   * Pour une campagne de déclencheurs, ajoutez des déclencheurs pour les activités que vous souhaitez envoyer, telles que **[!UICONTROL Page web des visites]**, **[!UICONTROL Lien des clics sur la page web]** ou **[!UICONTROL Lien des clics dans l’e-mail]**.
+   * Pour une campagne par lots, ajoutez des filtres pour les prospects à envoyer.
 
-Ces informations d’identification [!DNL Marketo] permettent de s’authentifier en toute sécurité auprès de Marketo Qualifier.
+1. Dans l’onglet **[!UICONTROL Flux]**, ajoutez l’étape de flux **[!UICONTROL Envoyer à Marketo Qualifier]**.
+1. Activez la campagne de déclenchement ou exécutez ou planifiez la campagne par lots.
+1. Dans Marketo Qualifier, ouvrez **[!UICONTROL Prospects]** > **[!UICONTROL Faits saillants marketing]** pour passer en revue les prospects et leur activité.
+
+   L’activité indique comment un prospect est arrivé ; par exemple, **[!UICONTROL Ajouté depuis une campagne par lots]**.
+
+Les leads qui correspondent aux critères de ciblage d&#39;un workflow sortant ne sont recommandés qu&#39;à leur propriétaire CRM. Pour consulter les recommandations, ouvrez **[!UICONTROL Tâches]** > **[!UICONTROL Suggestions d’agent]**. Voir [Obtenir des recommandations à partir des points forts marketing](outbound-workflows.md#automatically-enroll-prospects-from-marketing-highlights) et [des suggestions d’agent](tasks.md#agent-suggestions).
+
+## Configurations webhook existantes {#existing-webhook-setups}
+
+Les instructions suivantes décrivent la configuration précédente de webhook. Ils ne sont pas requis pour l’étape de flux **[!UICONTROL Envoyer à Marketo Qualifier]**. Si votre entreprise utilise déjà un webhook, contactez votre administrateur Marketo et Adobe avant de modifier cette configuration.
+
++++Instructions de configuration du Webhook
+
+Ces instructions nécessitent l’accès à Adobe Developer Console et à **[!UICONTROL Admin]** dans Marketo Engage.
+
+### Partie A : création d’informations d’identification d’API {#part-a-create-api-credentials}
+
+Ces informations d’identification permettent à [!DNL Marketo] de s’authentifier en toute sécurité auprès de Marketo Qualifier.
 
 Pour créer les informations d’identification :
 
 1. Accédez à [Adobe Developer Console](https://developer.adobe.com/console/) et connectez-vous avec votre Adobe ID.
-1. Sélectionnez **[!UICONTROL Créer un projet]** ou ouvrez un projet existant.
+1. Sélectionnez **[!UICONTROL Créer un projet]** ou ouvrir un projet existant.
 1. Pour renommer le projet, sélectionnez **[!UICONTROL Modifier le projet]**, saisissez un nom identifiable tel que `Marketo Qualifier Marketing Highlights`, puis sélectionnez **[!UICONTROL Enregistrer]**.
-1. Sélectionnez **[!UICONTROL Ajouter une API]**, sélectionnez **[!UICONTROL API Experience Platform]** puis **[!UICONTROL Suivant]**.
-1. Choisissez **[!UICONTROL OAuth serveur à serveur]** comme type d’authentification, puis sélectionnez **[!UICONTROL Suivant]**.
+1. Sélectionnez **[!UICONTROL Ajouter une API]**, sélectionnez **[!UICONTROL API Experience Platform]**, puis **[!UICONTROL Suivant]**.
+1. Choisissez **[!UICONTROL OAuth de serveur à serveur]** comme type d&#39;authentification, puis sélectionnez **[!UICONTROL Suivant]**.
 
-   **[!UICONTROL OAuth de serveur à serveur]** [!DNL Marketo] permet d’appeler l’API Marketo Qualifier directement depuis son serveur, sans nécessiter qu’une personne se connecte.
+   **[!UICONTROL OAuth de serveur à serveur]** permet à [!DNL Marketo] d&#39;appeler l&#39;API Marketo Qualifier directement depuis son serveur, sans nécessiter la connexion d&#39;une personne.
 
 1. Saisissez un nom d’identification de 45 caractères ou moins, tel que `Marketo Qualifier Marketing Highlights Creds`.
 1. Pour associer le profil de produit, sélectionnez-le, puis sélectionnez **[!UICONTROL Enregistrer l’API configurée]**.
@@ -66,13 +99,13 @@ Pour créer les informations d’identification :
 >
 >Gardez le secret client privé. Traitez-le comme un mot de passe et ne l’envoyez pas par e-mail. Utilisez le canal sécurisé approuvé de votre organisation pour le partager avec la personne qui configure le webhook.
 
-## Partie B : rassembler votre point d’entrée et vos identifiants {#part-b-gather-your-endpoint-and-identifiers}
+### Partie B : rassembler votre point d’entrée et vos identifiants {#part-b-gather-your-endpoint-and-identifiers}
 
 Vous avez besoin de trois valeurs pour [Partie C](#part-c-configure-the-marketo-webhook) :
 
 * **URL du point d’entrée** : adresse du webhook Marketo Qualifier pour votre région.
 * **ID d’organisation IMS** : identifiant de votre organisation dans le système Adobe Identity Management (IMS), sous la forme `{ORG_ID}@AdobeOrg`.
-* **Nom du sandbox** : nom de votre sandbox AEP tel qu’il apparaît dans l’URL de Marketo Qualifier (valeur de `sname`), et non pas nom d’affichage affiché dans l’interface utilisateur. Utilisez la valeur d’URL en minuscules, par exemple `prod`, et non `Prod`.
+* **Nom du sandbox** : nom de votre sandbox AEP tel qu’il apparaît dans l’URL de Marketo Qualifier (valeur `sname`) et non pas nom d’affichage affiché dans l’interface utilisateur. Utilisez la valeur d’URL en minuscules, par exemple `prod`, et non `Prod`.
 
 | Région | URL du point d’entrée Webhook |
 | --- | --- |
@@ -84,16 +117,16 @@ Vous avez besoin de trois valeurs pour [Partie C](#part-c-configure-the-marketo-
 
 Si vous n’êtes pas sûr de votre région, de votre ID d’organisation IMS ou du nom du sandbox, votre contact Adobe peut les confirmer.
 
-## Partie C : configuration du webhook Marketo {#part-c-configure-the-marketo-webhook}
+### Partie C : configuration du webhook Marketo {#part-c-configure-the-marketo-webhook}
 
 Pour créer le webhook :
 
 1. Dans [!DNL Marketo], sélectionnez **[!UICONTROL Admin]** > **[!UICONTROL Webhooks]**.
 1. Sélectionnez **[!UICONTROL Nouveau Webhook]**.
 1. Définissez **[!UICONTROL URL]** sur l’URL du point d’entrée pour votre région à partir de [Partie B](#part-b-gather-your-endpoint-and-identifiers).
-1. Définissez **[!UICONTROL Type de demande]** sur `POST`.
+1. Définissez le **[!UICONTROL type de requête]** sur `POST`.
 1. Définissez **[!UICONTROL Encodage du jeton de requête]** sur `JSON`. Ce paramètre est obligatoire.
-1. Collez le modèle de payload ci-dessous dans **[!UICONTROL Modèle]**. Utilisez le **[!UICONTROL Insérer un jeton]** de [!DNL Marketo] pour correspondre aux noms de champ de votre instance.
+1. Collez le modèle de payload ci-dessous dans **[!UICONTROL Modèle]**. Utilisez le **[!UICONTROL jeton d’insertion]** de [!DNL Marketo] pour correspondre aux noms de champ de votre instance.
 
    >[!NOTE]
    >
@@ -157,7 +190,7 @@ Pour créer le webhook :
    }
    ```
 
-1. Sélectionnez **[!UICONTROL Actions Webhook]** > **[!UICONTROL Définir l’en-tête personnalisé]**, puis ajoutez les en-têtes suivants, à l’aide des valeurs de [Partie A](#part-a-create-api-credentials) et [Partie B](#part-b-gather-your-endpoint-and-identifiers) :
+1. Sélectionnez **[!UICONTROL Actions Webhook]** > **[!UICONTROL Définir l’en-tête personnalisé]**, puis ajoutez les en-têtes suivants, à l’aide des valeurs des [parties A](#part-a-create-api-credentials) et [parties B](#part-b-gather-your-endpoint-and-identifiers) :
 
    | Header | Valeur |
    | --- | --- |
@@ -171,21 +204,23 @@ Pour créer le webhook :
 
 1. Sélectionnez **[!UICONTROL Enregistrer]**.
 
-## Partie D : ajout du webhook à un déclencheur de campagne intelligente {#part-d-add-the-webhook-to-a-trigger-smart-campaign}
+### Partie D : ajout du webhook à un déclencheur de campagne intelligente {#part-d-add-the-webhook-to-a-trigger-smart-campaign}
 
-Ajoutez une étape de flux **[!UICONTROL Call Webhook]** à une campagne intelligente de déclenchement, existante ou nouvelle. La liste dynamique se déclenche sur cette campagne et détermine les activités à envoyer à Marketo Qualifier.
+Ajoutez une étape de flux **[!UICONTROL Appeler le Webhook]** à une campagne intelligente de déclenchement, existante ou nouvelle. La liste dynamique se déclenche sur cette campagne et détermine les activités à envoyer à Marketo Qualifier.
 
 Pour ajouter le webhook :
 
-1. Ouvrez un déclencheur de campagne intelligente existant ou créez-en un (**[!UICONTROL Activités marketing]** > **[!UICONTROL Nouveau]** > **[!UICONTROL Campagne intelligente]**).
-1. Dans l’onglet **[!UICONTROL Liste dynamique]**, ajoutez le ou les déclencheurs des activités à envoyer, par exemple **[!UICONTROL Clics sur le lien dans l’e-mail]**, **[!UICONTROL Remplit le formulaire]** ou **[!UICONTROL Page web des visites]**.
-1. Dans l’onglet **[!UICONTROL Flux]**, ajoutez une étape **[!UICONTROL Appeler le Webhook]** et sélectionnez le webhook que vous avez créé dans [Partie C](#part-c-configure-the-marketo-webhook).
+1. Ouvrez une campagne intelligente de déclencheur existante ou créez-en une (**[!UICONTROL Activités marketing]** > **[!UICONTROL Nouveau]** > **[!UICONTROL Campagne intelligente]**).
+1. Dans l’onglet **[!UICONTROL Liste dynamique]**, ajoutez le ou les déclencheurs des activités que vous souhaitez envoyer, par exemple **[!UICONTROL Lien des clics dans l’e-mail]**, **[!UICONTROL Remplissage du formulaire]** ou **[!UICONTROL Page web des visites]**.
+1. Dans l’onglet **[!UICONTROL Flux]**, ajoutez une étape **[!UICONTROL Appeler Webhook]** et sélectionnez le webhook que vous avez créé dans [Partie C](#part-c-configure-the-marketo-webhook).
 1. Activez la campagne intelligente.
 
-L’activité de cette campagne intelligente se propage désormais dans Marketo Qualifier. Les représentants voient et filtrent cette activité sur **[!UICONTROL Prospects]** > **[!UICONTROL Caractéristiques marketing]**.
+L’activité de cette campagne intelligente se propage désormais dans Marketo Qualifier. Les représentants voient et filtrent cette activité sur **[!UICONTROL Prospects]** > **[!UICONTROL Faits saillants marketing]**.
+
++++
 
 >[!MORELIKETHIS]
 >
 >* [Gérer les intégrations](integrations.md)
 >* [Prospects](prospects.md)
->* [Prise en main](getting-started.md)
+>* [Commencer](getting-started.md)
