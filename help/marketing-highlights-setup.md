@@ -21,9 +21,9 @@ level_v2:
 topic_v2:
   - id: df401a2a-327d-468c-a5e4-b7b7ccd071a0
     internal-label: Data integration
-source-git-commit: adcfe279f38ca319589612820351c48af750bad9
+source-git-commit: 2185b47c53a2382dc2e6baa8bf62bb3118c4410a
 workflow-type: tm+mt
-source-wordcount: '1011'
+source-wordcount: '1010'
 ht-degree: 2%
 ---
 
@@ -33,10 +33,10 @@ Envoyez des prospects de [!DNL Adobe Marketo Engage] à [!DNL Adobe Marketo Qual
 
 L’étape de flux fonctionne avec les deux types de campagnes intelligentes :
 
-* **Les campagnes de déclenchement** envoient l’engagement au fur et à mesure, comme les ouvertures d’e-mail et les clics, les clics sur les liens, les remplissages de formulaires et les visites de pages web.
+* **Les campagnes de déclenchement** envoient l’engagement dès qu’il se produit, comme les ouvertures d’e-mail, les clics sur des liens, les remplissages de formulaires ou les visites de pages web.
 * **Les campagnes par lots** envoient les prospects admissibles à chaque exécution de la campagne.
 
-Lorsqu’un prospect correspond aux critères de ciblage d’un workflow sortant, Marketo Qualifier le recommande à son propriétaire dans le CRM connecté. Le représentant propriétaire examine et approuve le prospect avant l’inscription et la sensibilisation. Les leads ne sont pas inscrits automatiquement.
+Lorsqu’un prospect correspond aux critères de ciblage d’un workflow sortant, Marketo Qualifier le recommande à son propriétaire dans le CRM connecté. Le représentant désigné examine et approuve le prospect avant l’inscription et la sensibilisation. Les leads ne sont pas inscrits automatiquement.
 
 Les points forts marketing sont disponibles dans toutes les régions de production : Amérique du Nord, EMEA et Australie.
 
@@ -45,11 +45,11 @@ Les points forts marketing sont disponibles dans toutes les régions de producti
 Confirmez ces conditions préalables avant d’ajouter l’étape de flux :
 
 * Un administrateur Marketo a activé **[!UICONTROL Envoyer à Marketo Qualifier]** pour votre instance Marketo Engage dans **[!UICONTROL Admin]**.
-* Marketo Qualifier est [connecté à Salesforce ou Microsoft Dynamics 365](getting-started.md#connect-your-crm), de sorte que chaque prospect peut être associé à son propriétaire CRM.
+* Marketo Qualifier est [connecté à Salesforce ou Microsoft Dynamics 365](getting-started.md#connect-your-crm), de sorte que chaque prospect peut être associé au propriétaire du CRM.
 
 >[!IMPORTANT]
 >
->L’étape de flux **[!UICONTROL Envoyer à Marketo Qualifier]** ne nécessite pas de webhook, d’URL de point d’entrée ou d’informations d’identification d’API. Vous n’avez pas besoin d’accéder au Adobe Developer Console pour l’utiliser. Si l’étape de flux n’est pas disponible, contactez votre administrateur Marketo.
+>L’étape de flux **[!UICONTROL Envoyer à Marketo Qualifier]** ne nécessite pas de webhook, d’URL de point d’entrée ou d’informations d’identification d’API. Pour l’utiliser, vous n’avez pas besoin d’accéder au Adobe Developer Console. Si l’étape de flux n’est pas disponible, contactez votre administrateur Marketo.
 
 ## Envoyer des leads avec une campagne intelligente {#send-leads-with-a-smart-campaign}
 
@@ -67,7 +67,7 @@ Utilisez une campagne dynamique existante ou créez-en une pour les prospects et
 
    L’activité indique comment un prospect est arrivé ; par exemple, **[!UICONTROL Ajouté depuis une campagne par lots]**.
 
-Les leads qui correspondent aux critères de ciblage d&#39;un workflow sortant ne sont recommandés qu&#39;à leur propriétaire CRM. Pour consulter les recommandations, ouvrez **[!UICONTROL Tâches]** > **[!UICONTROL Suggestions d’agent]**. Voir [Obtenir des recommandations à partir des points forts marketing](outbound-workflows.md#automatically-enroll-prospects-from-marketing-highlights) et [des suggestions d’agent](tasks.md#agent-suggestions).
+Les leads qui correspondent aux critères de ciblage d&#39;un workflow sortant ne sont recommandés qu&#39;au propriétaire du CRM. Pour consulter les recommandations, ouvrez **[!UICONTROL Tâches]** > **[!UICONTROL Suggestions d’agent]**. Voir [Obtenir des recommandations à partir des points forts marketing](outbound-workflows.md#automatically-enroll-prospects-from-marketing-highlights) et [des suggestions d’agent](tasks.md#agent-suggestions).
 
 ## Configurations webhook existantes {#existing-webhook-setups}
 
@@ -89,7 +89,7 @@ Pour créer les informations d’identification :
 1. Sélectionnez **[!UICONTROL Ajouter une API]**, sélectionnez **[!UICONTROL API Experience Platform]**, puis **[!UICONTROL Suivant]**.
 1. Choisissez **[!UICONTROL OAuth de serveur à serveur]** comme type d&#39;authentification, puis sélectionnez **[!UICONTROL Suivant]**.
 
-   **[!UICONTROL OAuth de serveur à serveur]** permet à [!DNL Marketo] d&#39;appeler l&#39;API Marketo Qualifier directement depuis son serveur, sans nécessiter la connexion d&#39;une personne.
+   **[!UICONTROL OAuth de serveur à serveur]** Autoriser [!DNL Marketo] à appeler l&#39;API Marketo Qualifier directement depuis son serveur, sans nécessiter qu&#39;une personne se connecte.
 
 1. Saisissez un nom d’identification de 45 caractères ou moins, tel que `Marketo Qualifier Marketing Highlights Creds`.
 1. Pour associer le profil de produit, sélectionnez-le, puis sélectionnez **[!UICONTROL Enregistrer l’API configurée]**.

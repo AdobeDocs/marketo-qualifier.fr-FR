@@ -19,9 +19,9 @@ level_v2:
 topic_v2:
   - id: b5520579-b31f-4df7-9281-f0d9f91e2edc
     internal-label: Customer engagement
-source-git-commit: adcfe279f38ca319589612820351c48af750bad9
+source-git-commit: f8c7c9fa4c2f55360bf4521a3dc6b901af985ac0
 workflow-type: tm+mt
-source-wordcount: '1172'
+source-wordcount: '1225'
 ht-degree: 0%
 ---
 
@@ -75,6 +75,8 @@ Deux actions sont disponibles à partir de l’en-tête du panneau de travail :
 
 * **[!UICONTROL Marquer comme terminé]** : utilisez cette action après avoir passé l&#39;appel, envoyé l&#39;InMail ou examiné les e-mails. La file d&#39;attente passe à la tâche suivante.
 * **[!UICONTROL Ignorer]**—Utilisez cette action lorsque vous ne pouvez pas terminer l&#39;étape mais que vous souhaitez conserver le prospect dans le workflow sortant. Le prospect passe à l’étape de cadence suivante.
+
+Lorsque la [synchronisation des activités](integrations.md#configure-activity-sync-outbound-mapping) est activée, le fait d’avoir passé un appel téléphonique ou d’avoir terminé une tâche LinkedInMail enregistre automatiquement une activité **[!UICONTROL Appel téléphonique commercial]** ou **[!UICONTROL Activité LinkedIn commerciale]** sur la personne correspondante dans [!DNL Marketo Engage]. L’activité comprend le nom du workflow sortant, le représentant et des notes d’appel pour le contenu InMail. Il n’est pas nécessaire de consigner l’activité séparément.
 
 Les tâches d’appel téléphonique et LinkedInMail peuvent être automatiquement ignorées si elles restent ouvertes au-delà du seuil configuré. Un saut automatique fait progresser le prospect tout au long de la cadence et n’affecte pas les points de contact d’e-mail planifiés.
 

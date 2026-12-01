@@ -26,9 +26,9 @@ level_v2:
 topic_v2:
   - id: eddd9b14-83bd-4ff4-9072-54a4a484abb7
     internal-label: Administration
-source-git-commit: df256cf271296b82fab2ed10725a0d6bd165e05b
+source-git-commit: 2185b47c53a2382dc2e6baa8bf62bb3118c4410a
 workflow-type: tm+mt
-source-wordcount: '1368'
+source-wordcount: '1540'
 ht-degree: 0%
 ---
 
@@ -36,7 +36,7 @@ ht-degree: 0%
 
 Utilisez les **[!UICONTROL paramètres d’administration]** pour configurer les intégrations CRM, gérer le Centre de connaissances et configurer le processus d’opt-out aux e-mails.
 
-[!DNL Adobe Marketo Qualifier] se connecte à Salesforce ou Microsoft Dynamics 365. La connexion donne au Account Qualification Agent (AQA) une vue cohérente des prospects, comptes, contacts, activités et propriétaires. Marketo Qualifier peut également écrire des activités de sensibilisation et un statut d’opt-out dans le CRM et synchroniser les activités de sensibilisation avec Marketo.
+[!DNL Adobe Marketo Qualifier] Il se connecte à Salesforce ou Microsoft Dynamics 365. La connexion donne au Account Qualification Agent (AQA) une vue cohérente des prospects, comptes, contacts, activités et propriétaires. Marketo Qualifier peut également écrire des activités de sensibilisation et un statut d’opt-out dans le CRM et synchroniser les activités de sensibilisation avec Marketo.
 
 Pour configurer les connexions CRM, le mappage des champs et la synchronisation des activités, accédez à **[!UICONTROL Administration]** > **[!UICONTROL Paramètres d’administration]** > **[!UICONTROL Connexions CRM]**. Les utilisateurs standard peuvent utiliser les données et les filtres CRM configurés, mais ne peuvent pas modifier ces paramètres. Pour connecter un CRM pour la première fois, consultez [Prise en main](getting-started.md#connect-your-crm).
 
@@ -71,7 +71,7 @@ Marketo Qualifier lit les utilisateurs, les contacts, les mappages des propriét
 
 >[!NOTE]
 >
->Les étapes d’identification de la section [Prise en main](getting-started.md#connect-your-crm) décrivent l’accès en lecture aux objets CRM. Si vous activez la synchronisation des activités ou l’écriture différée d’opt-out, contactez votre administrateur CRM pour obtenir l’accès en écriture correspondant à celui requis par votre configuration CRM.
+>Les étapes d’identification de la section [Prise en main](getting-started.md#connect-your-crm) décrivent l’accès en lecture aux objets CRM. Pour accorder l’accès en écriture correspondant requis par votre configuration CRM, contactez votre administrateur CRM si vous activez la synchronisation des activités ou l’écriture différée d’opt-out.
 
 ## Mappage des champs CRM (mapping entrant)
 
@@ -79,23 +79,33 @@ Une fois le CRM connecté, sélectionnez **[!UICONTROL Gérer]** pour la connexi
 
 1. Sélectionnez **[!UICONTROL Ajouter une section]**.
 1. Saisissez un nom et une description de section.
-1. Sélectionnez un type d’entité. **[!UICONTROL Prospects]** est sélectionné par défaut. **[!UICONTROL Contacts]**, **[!UICONTROL Comptes]** et **[!UICONTROL Opportunités]** sont également disponibles.
+1. Sélectionnez un type d’entité. Le système sélectionne **[!UICONTROL Prospects]** par défaut. **[!UICONTROL Contacts]**, **[!UICONTROL Comptes]** et **[!UICONTROL Opportunités]** sont également disponibles.
 1. Pour importer des champs CRM, sélectionnez les champs.
 
    Chaque ligne de champ affiche son **[!UICONTROL nom d&#39;affichage]**, son **[!UICONTROL nom de champ]** et son **[!UICONTROL type de données]**.
 
 1. Activez **[!UICONTROL Filtrable]** pour chaque champ de prospect, contact, compte ou opportunité que vous souhaitez rendre disponible en tant que filtre sur la liste **[!UICONTROL Prospects]** et dans le [ciblage des workflows sortants](outbound-workflows.md#step-2-configure-targeting-filters).
+
+   Les types pris en charge comprennent les champs liés à un autre enregistrement CRM : Propriétaire, Campagne ou Compte parent, ou les champs numériques, tels que Non. des employés. Un champ peut être filtré si son type de données prend en charge le filtrage ou s’il est déjà utilisé dans une autre section.
+
 1. Prévisualiser la section et sélectionner **[!UICONTROL Ajouter]**.
 
 Les champs mappés apparaissent dans les zones correspondantes de Marketo Qualifier :
 
 * Les champs de prospect apparaissent dans l’onglet **[!UICONTROL Personne]**.
+* Les champs de contact mappés peuvent être affichés sous forme de colonnes dans la liste **[!UICONTROL Leads]**. Les champs de compte et de contact filtrables sont également disponibles en tant que filtres de leads, avec la même configuration que la liste **[!UICONTROL Contacts]**.
 * Les champs Compte apparaissent dans l’onglet **[!UICONTROL Compte]**. Dans une section avec le type d&#39;entité **[!UICONTROL Comptes]**, filtrez les champs afin que les représentants puissent filtrer les contacts en fonction des attributs de leur compte associé, tels que le secteur, la région ou le type de compte.
 * Les champs d’opportunité apparaissent dans la section **[!UICONTROL Opportunité de compte]**. Les champs d’opportunité filtrables apparaissent également comme leurs propres colonnes dans **[!UICONTROL Mes contacts d’opportunité]**, avec des libellés tels que **[!UICONTROL Étape (opportunité)]** pour les distinguer des champs de contact.
+
+Les champs liés à un autre enregistrement CRM affichent le nom de l’enregistrement lié dans les listes de prospects, sur les pages de prospects et dans les jetons de personnalisation d’e-mail.
 
 Le filtrage des champs de compte est disponible pour Salesforce et Microsoft Dynamics 365. Les représentants peuvent combiner des champs filtrables de compte, de contact et d&#39;opportunité pour rechercher des contacts et définir des critères de ciblage de workflow sortant.
 
 ## Configuration de la synchronisation des activités (mapping sortant)
+
+La synchronisation des activités écrit les activités e-mail et le suivi des ventes des workflows sortants à la personne correspondante dans [!DNL Marketo Engage]. Outre le suivi de l’engagement par e-mail, il enregistre **[!UICONTROL Réunion de vente réservée]**, **[!UICONTROL Activité LinkedIn de vente]** et **[!UICONTROL Appel téléphonique de vente]** lorsque les représentants effectuent ces tâches.
+
+Les activités comprennent le nom du workflow sortant, le représentant et les détails de la réunion ou de la tâche. Les marketeurs peuvent les utiliser dans les listes dynamiques, les campagnes, la notation et les rapports. Ils sont enregistrés automatiquement en arrière-plan et sont disponibles en Amérique du Nord, dans la zone EMEA et en Australie. Pour obtenir des détails sur les activités et un exemple de liste dynamique, consultez [Configurer la synchronisation des activités](integrations.md#configure-activity-sync-outbound-mapping).
 
 1. Dans **[!UICONTROL Connexions CRM]**, sélectionnez **[!UICONTROL Gérer]** pour le CRM connecté.
 1. Ouvrez **[!UICONTROL Mappage sortant]**.
@@ -117,7 +127,7 @@ Les mises à jour se déclenchent à ces moments de workflow sortant :
 * Supprimé par un représentant ou workflow terminé sans réponse
 * Opt-out ou e-mail bounce
 
-Les valeurs de champ peuvent être personnalisées avec des jetons dynamiques afin que la mise à jour du CRM reflète le parcours réel du prospect plutôt qu’une valeur statique. Des jetons sont disponibles pour obtenir des détails tels que le nom du représentant, le nom du workflow sortant, ainsi que la date et l’heure de la réunion.
+Les valeurs de champ peuvent être personnalisées avec des jetons dynamiques afin que la mise à jour du CRM reflète le parcours réel du prospect plutôt qu’une valeur statique. Les jetons fournissent des détails tels que le nom du représentant, le nom du workflow sortant, ainsi que la date et l’heure de la réunion.
 
 Seules les valeurs compatibles avec le CRM sont écrites, un champ en échec ne bloque pas les autres, et les problèmes temporaires réessayent automatiquement. Chaque mise à jour est suivie afin que vous puissiez voir ce qui a été synchronisé et ce qui requiert une attention particulière.
 
@@ -129,7 +139,7 @@ Pour configurer des règles de synchronisation CRM :
 1. Sélectionnez **[!UICONTROL Gérer]** pour le CRM connecté, puis sélectionnez **[!UICONTROL Règles de synchronisation]**.
 1. Sélectionnez l’entité et les champs CRM cibles, mappez-les aux moments du workflow ci-dessus, puis activez le bouton (bascule).
 
-Une fois les règles de synchronisation CRM configurées, les équipes commerciales bénéficient d’un statut précis, personnalisé et à jour des prospects, contacts, comptes et opportunités à chaque étape, avec moins de décalage des données et de travail manuel.
+Une fois les règles de synchronisation CRM configurées, les équipes commerciales bénéficient d’un statut précis et à jour pour les prospects, les contacts, les comptes et les opportunités, ce qui réduit le décalage des données et le travail manuel.
 
 ## Créer un guide pratique pour le centre de connaissances {#knowledge-center}
 
@@ -153,7 +163,7 @@ Chaque document chargé affiche également son statut de traitement, tel que **[
 Lorsque le manuel est prêt, les représentants peuvent l’utiliser à deux endroits :
 
 * **Invites d’e-mails sortants** : dans une invite de point de contact, nommez le document et décrivez le contexte à utiliser. Par exemple, saisissez `Use the ABC positioning guide from the Knowledge Center and focus on the security value proposition`. Voir [Configurer les points de contact](outbound-workflows.md#step-3-generate-and-review-touchpoints).
-* **Conversation IA** : dans votre question, reportez-vous au Centre de connaissances. Par exemple, saisissez `From the Knowledge Center, help me position our security solution for ABC Corp before tomorrow's call`. Voir la conversation [AI](ai-assistant.md).
+* **Conversation IA** : dans votre question, reportez-vous au Centre de connaissances. Par exemple, saisissez `From the Knowledge Center, help me position the security solution for ABC Corp before tomorrow's call`. Voir la conversation [AI](ai-assistant.md).
 
 Dans les deux cas, le contenu généré reflète le message de votre playbook plutôt que la recherche générique.
 
@@ -161,12 +171,12 @@ Dans les deux cas, le contenu généré reflète le message de votre playbook pl
 
 1. Dans le volet de navigation de gauche, développez **[!UICONTROL Administration]** et sélectionnez **[!UICONTROL Paramètres d’administration]**.
 1. Sélectionnez **[!UICONTROL Paramètres d’e-mail]** sous **[!UICONTROL Conformité]**.
-1. Activez **[!UICONTROL Inclure un lien d&#39;opt-out dans chaque e-mail]** pour ajouter un pied de page de désabonnement aux e-mails sortants.
-1. Dans **[!UICONTROL le modèle de message d&#39;opt-out]**, saisissez le texte du pied de page. Incluez le jeton `{opt_out_link}` où le lien de désabonnement doit apparaître.
+1. Pour ajouter un pied de page de désabonnement aux e-mails sortants, activez **[!UICONTROL Inclure un lien de désinscription dans chaque e-mail]**.
+1. Dans **[!UICONTROL le modèle de message d&#39;opt-out]**, saisissez le texte du pied de page. Incluez le jeton `{opt_out_link}` où apparaît le lien de désabonnement.
 
 Les paramètres sont enregistrés automatiquement.
 
-Lorsqu’un prospect sélectionne le lien, Marketo Qualifier cesse d’envoyer des e-mails à ce prospect et synchronise le statut de désinscription sur le CRM connecté. Marketo Qualifier reconnaît également les demandes de désinscription claires dans la réponse par e-mail d’un prospect, telles que « veuillez arrêter de m’envoyer un e-mail » ou « désabonner », et marque le prospect comme étant automatiquement désabonné. Le même statut et le même badge **[!UICONTROL Opt-out]** s’appliquent, et aucun autre point de contact n’est envoyé. Aucune configuration supplémentaire n’est nécessaire. Les réponses qui ne demandent pas clairement à arrêter, comme « pas maintenant », ne sont pas traitées comme des opt-outs. Voir [Demandes d’opposition dans les réponses](outbound-workflows.md#opt-out-requests-in-replies).
+Lorsqu’un prospect sélectionne le lien, Marketo Qualifier cesse d’envoyer des e-mails à ce prospect et synchronise le statut de désinscription sur le CRM connecté. Marketo Qualifier reconnaît les demandes d’opt-out dans la réponse par e-mail d’un prospect, telles que « veuillez arrêter de m’envoyer un e-mail » ou « désabonner », et marque le prospect comme désabonné. Le même statut et le même badge **[!UICONTROL Opt-out]** s’appliquent, et aucun autre point de contact n’est envoyé. Aucune configuration supplémentaire n’est nécessaire. Les réponses qui ne demandent pas clairement à arrêter, comme « pas maintenant », ne sont pas traitées comme des opt-outs. Voir [Demandes d’opposition dans les réponses](outbound-workflows.md#opt-out-requests-in-replies).
 
 ## Référence : exemples de paramètres d’API
 
