@@ -1,6 +1,6 @@
 ---
 title: Utiliser le chat IA
-description: Découvrez comment utiliser le Module de conversation sur l’IA [!DNL Adobe Marketo Qualifier] de rechercher des comptes, de rédiger des communications et d’obtenir des réponses en fonction de vos données CRM, d’engagement et de votre centre de connaissances.
+description: Découvrez comment utiliser le Module de conversation sur l’IA dans [!DNL Adobe Marketo Qualifier] pour rechercher des comptes, rédiger des communications et obtenir des réponses en fonction de vos données CRM, d’engagement et de votre centre de connaissances.
 feature: Agentic AI, Sales Insights, Account Journeys
 role: User
 TQID: 'https://experienceleague.adobe.com/LHCHAk0rsNwLsKFhKMlHaLL7xkkCEAKFNDMEonb2TdQ'
@@ -22,17 +22,17 @@ level_v2:
 topic_v2:
   - id: bbbea26f-9621-49eb-9ab8-e06fb3bbce8c
     internal-label: Artificial intelligence
-source-git-commit: ab54d20ccc80d88c3592d89c9f43feeb062ed82c
+source-git-commit: 2185b47c53a2382dc2e6baa8bf62bb3118c4410a
 workflow-type: tm+mt
-source-wordcount: '754'
+source-wordcount: '738'
 ht-degree: 1%
 ---
 
 # Conversation sur l’IA
 
-Le Chat IA répond aux questions en langage naturel en fonction de votre contexte de vente. Utilisez-le pour effectuer des recherches sur un compte, préparer un appel, rédiger un projet de sensibilisation et établir des priorités pour votre travail sans quitter [!DNL Adobe Marketo Qualifier].
+Le Chat IA répond aux questions en langage naturel en fonction de votre contexte de vente. Utilisez-le pour effectuer des recherches sur un compte, préparer un appel, rédiger un brouillon de communication et hiérarchiser votre travail sans quitter [!DNL Adobe Marketo Qualifier].
 
-![Bouton Conversation IA](assets/ai-chat.png){width="800" zoomable="yes"}
+Bouton de conversation ![AI](assets/ai-chat.png){width="800" zoomable="yes"}
 
 ## Ouvrir le chat IA
 
@@ -46,9 +46,9 @@ Pour ouvrir le panneau de conversation, sélectionnez le bouton flottant **[!UIC
 
 AI Chat peut utiliser les sources suivantes :
 
-* Le guide de votre entreprise dans le [Centre de connaissances](admin-settings.md#knowledge-center).
+* Manuel de votre entreprise dans le [Centre de connaissances](admin-settings.md#knowledge-center).
 * Votre CRM connecté, y compris les prospects, contacts, comptes, opportunités et activités.
-* [!DNL Marketo] les données d’activité et d’engagement.
+* [!DNL Marketo] Données d’activité et d’engagement.
 * Recherches sur les comptes et actualités récentes recueillies par le Account Qualification Agent.
 * Recherche sur le Web public.
 
@@ -56,17 +56,17 @@ AI Chat peut utiliser les sources suivantes :
 
 Utilisez le Module de conversation sur l’IA pour ces types de tâches :
 
-* **Recherche et résumé** : demandez un résumé d’un compte, d’un groupe d’achat ou de l’engagement récent d’un prospect.
-* **Créer le positionnement** : demandez à l’assistant de positionner votre solution pour un compte spécifique avant une réunion.
-* **Rédiger et affiner la portée** : demandez-lui d’écrire ou de réécrire un e-mail. Indiquez la tonalité, la longueur, la langue et si vous souhaitez inclure des émoticônes.
+* **Rechercher et résumer** : demandez un résumé d&#39;un compte, d&#39;un groupe d&#39;achat ou de l&#39;engagement récent d&#39;un prospect.
+* **Créer le positionnement** : demandez à l&#39;assistant de positionner votre solution pour un compte spécifique avant une réunion.
+* **Créer et affiner la portée** : demandez-lui d’écrire ou de réécrire un e-mail. Indiquez la tonalité, la longueur, la langue et si vous souhaitez inclure des émoticônes.
 * **Obtenir des recommandations** : demandez aux prospects ou aux comptes à prioriser ou demandez un objectif ou une cadence pour un nouveau workflow sortant.
-* **Rechercher les coordonnées** : demandez à l’assistant d’enrichir un prospect avec plus d’informations de contact et d’arrière-plan.
+* **Trouver des coordonnées** : demandez à l’assistant d’enrichir un prospect avec davantage d’informations de contact et d’arrière-plan.
 
 ## Discutez avec Ask AI sur vos données connectées
 
-Le Chat IA peut répondre à des questions sur vos données [!DNL Marketo Qualifier], CRM, [!DNL Marketo], [!DNL Marketo Optimizer] et d’intelligence d’entreprise. Posez une question en langage clair pour rechercher des informations ou récupérer du contexte. Ces recherches de données connectées lisent et génèrent des rapports sur vos données ; elles ne créent, ne modifient ni ne lancent de programmes ou de campagnes.
+Le chat IA peut répondre aux questions sur vos données [!DNL Marketo Qualifier], CRM, [!DNL Marketo], [!DNL Marketo Optimizer] et d’intelligence d’entreprise. Posez une question pour rechercher des informations ou récupérer du contexte. Ces recherches de données connectées lisent et génèrent des rapports sur vos données ; elles ne créent, ne modifient ni ne lancent de programmes ou de campagnes.
 
-Voici quelques exemples d’invites. Plus vous êtes précis dans votre invite, plus les résultats sont ciblés.
+Voici quelques exemples d’invites. Plus votre invite est précise, plus les résultats sont ciblés.
 
 Prospects et comptes :
 
@@ -94,7 +94,7 @@ CRM :
 * « Parcourir mes campagnes intelligentes. »
 * « Obtenez la liste dynamique nommée « Acquis ». »
 * « Parcourir mes programmes ou obtenir un programme par nom. »
-* « Répertoriez [!DNL Marketo] types d’activités. »
+* « Répertorier [!DNL Marketo] types d’activités. »
 
 [!DNL Adobe Journey Optimizer B2B Edition]:
 
@@ -113,12 +113,12 @@ Renseignements sur l’entreprise :
 ### Portée et limites actuelles
 
 * Les recherches de données connectées lisent et génèrent des rapports sur vos données. Ils ne créent pas de programme, ne lancent pas de campagne et ne modifient pas d’enregistrement CRM.
-* Dans [Audience intelligente (Beta)](smart-audience.md) la conversation prend en charge les actions sur la liste des audiences, notamment l’enregistrement d’une liste, l’ajout de colonnes d’informations, le filtrage et la hiérarchisation des comptes et des prospects et l’ajout de prospects sélectionnés à un workflow sortant existant. Cela n’écrit pas dans le CRM ou ne remplace pas la révision et l’approbation des e-mails.
-* AI Chat recherche des informations ; ce n&#39;est pas un outil de reporting. Il ne crée pas d’analyses ou de tendances de style [!DNL Marketo] au fil du temps, telles que l’intégrité des e-mails pour le trimestre ou une liste de prospects créés au cours des 10 derniers jours. Utilisez les rapports natifs de [!DNL Marketo] pour ces tâches.
+* Dans l’audience [intelligente (Beta)](smart-audience.md), la conversation prend en charge les actions de la liste des audiences, telles que l’enregistrement, le filtrage et l’ajout de prospects à un workflow sortant existant. Cette action n’écrit pas dans le CRM ou ne remplace pas la révision et l’approbation des e-mails.
+* AI Chat recherche des informations ; ce n&#39;est pas un outil de reporting. Il ne crée pas d’analyses ou de tendances de style [!DNL Marketo] au fil du temps, telles que l’intégrité des e-mails pour le trimestre ou une liste de prospects créés au cours des 10 derniers jours. Utilisez les rapports [!DNL Marketo] natifs pour ces tâches.
 
-## Réponses au sol dans votre playbook
+## Baser les réponses sur votre playbook
 
-Pour utiliser votre guide [Centre de connaissances](admin-settings.md#knowledge-center), reportez-vous au Centre de connaissances dans votre question. Par exemple :
+Pour utiliser le manuel du [Centre de connaissances](admin-settings.md#knowledge-center), reportez-vous au Centre de connaissances dans votre question. Par exemple :
 
 `From the Knowledge Center, help me position our security solution for ABC Corp ahead of tomorrow's call.`
 
@@ -140,6 +140,6 @@ Les termes de l’IA générative d’Adobe régissent l’utilisation du chat I
 
 >[!MORELIKETHIS]
 >
->* [&#x200B; Centre de connaissances &#x200B;](admin-settings.md#knowledge-center)
+>* [Centre De Connaissances](admin-settings.md#knowledge-center)
 >* [Comptes](accounts.md)
->* [Workflows sortants](outbound-workflows.md)
+>* [Workflows Sortants](outbound-workflows.md)

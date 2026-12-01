@@ -26,22 +26,36 @@ level_v2:
 topic_v2:
   - id: fd2e3797-f2ea-4b36-a9af-52acf5e90513
     internal-label: Customer profiles
-source-git-commit: adcfe279f38ca319589612820351c48af750bad9
+source-git-commit: 2185b47c53a2382dc2e6baa8bf62bb3118c4410a
 workflow-type: tm+mt
-source-wordcount: '1058'
-ht-degree: 1%
+source-wordcount: '1339'
+ht-degree: 0%
 ---
 
 # Prospects
 
 Pour afficher les prospects et les contacts auxquels vous pouvez accéder, sélectionnez **[!UICONTROL Prospects]** dans le volet de navigation de gauche. Utilisez la liste pour consulter le statut de chaque prospect et sa dernière activité.
 
+Les champs CRM liés à des enregistrements tels que Propriétaire, Créé par, Campagne ou Compte parent affichent le nom de l&#39;enregistrement lié.
+
 ![Tableau des prospects affichant le statut du prospect et la dernière activité pour la gestion des prospects](./assets/prospects.png){width="800" zoomable="yes"}
 
-* **[!UICONTROL Leads]** Leads qui vous sont affectés dans le CRM connecté.
-* **[!UICONTROL Contacts]** Contacts qui vous sont affectés dans le CRM connecté, avec leur compte associé. Les coordonnées comprennent également le nom du propriétaire. Ces détails sont disponibles pour Salesforce et Microsoft Dynamics 365.
+* **[!UICONTROL Leads]** les leads qui vous sont affectés dans le CRM connecté, y compris les détails du contact lié de chaque lead le cas échéant.
+* **[!UICONTROL Contacts]** Contacts qui vous sont affectés dans le CRM connecté, y compris leur compte associé. Les coordonnées comprennent également le nom du propriétaire. Ces détails sont disponibles pour Salesforce et Microsoft Dynamics 365.
 * **[!UICONTROL Faits saillants marketing]** Prospects envoyés à partir de campagnes dynamiques Marketo Engage ou par lots, y compris l’engagement tel que les ouvertures d’e-mail ou les clics.
 * **[!UICONTROL Liste des personnes]** Prospects que vous importez ou ajoutez manuellement.
+
+## Afficher les détails de contact dans la liste des leads
+
+La liste **[!UICONTROL Leads]** peut afficher les détails du contact lié de chaque lead à côté des champs de lead. Ces détails comprennent le nom, l’adresse e-mail, l’intitulé de la fonction, le téléphone, le propriétaire, les dates de création et de mise à jour et les champs mappés par votre administrateur.
+
+1. Dans la liste **[!UICONTROL Leads]**, ouvrez **[!UICONTROL Afficher les paramètres]**.
+1. Afficher et réorganiser les colonnes de contact dont vous avez besoin.
+1. Pour teinter les colonnes de contact afin qu&#39;elles soient faciles à distinguer des colonnes de prospect, sélectionnez **[!UICONTROL Mettre en surbrillance les colonnes des contacts]**.
+
+Les colonnes de contact qui partagent un nom avec une colonne de prospect sont étiquetées avec leur source, par exemple **[!UICONTROL Titre de la tâche (Contact)]**.
+
+Les coordonnées des contacts associés sont disponibles pour Salesforce et Microsoft Dynamics 365. Dans Salesforce, les coordonnées sont disponibles pour les prospects qui ont été convertis en contact.
 
 ## Consulter le contexte du prospect et exporter la liste
 
@@ -71,7 +85,7 @@ Pour ajouter des prospects qui ne proviennent pas de votre CRM :
 
    * Pour un import CSV, chargez un fichier CSV au format `firstname,email`.
      Vous devez indiquer votre prénom et votre adresse e-mail. Le nom est facultatif. Le modèle CSV n’inclut pas la colonne d’ID de prospect CRM, mais vous pouvez ajouter la colonne et ses valeurs au fichier avant l’importation. Si l’importation échoue, consultez le message d’erreur pour les champs ou valeurs à corriger, puis chargez à nouveau le fichier.
-     Mappez tous les champs CSV personnalisés ou supplémentaires, et pas seulement les champs standard. Marketo Qualifier enregistre ces valeurs pour chaque prospect et les rend disponibles ultérieurement, y compris pour la [génération d’e-mails](outbound-workflows.md#step-5-add-prospects-and-start-email-generation).
+     Mappez des champs CSV personnalisés ou supplémentaires, et pas seulement les champs standard. Marketo Qualifier enregistre ces valeurs pour chaque prospect et les rend disponibles ultérieurement, y compris pour la [génération d’e-mails](outbound-workflows.md#step-5-add-prospects-and-start-email-generation).
    * Pour ajouter une personne manuellement, saisissez ses détails dans le formulaire.
 
 1. Sélectionnez **[!UICONTROL Enregistrer]**.
@@ -91,9 +105,15 @@ Sur les listes **[!UICONTROL Leads]** et **[!UICONTROL Contacts]**, les filtres 
 
 Les administrateurs peuvent également rendre les champs CRM mappés disponibles en tant que filtres. Dans **[!UICONTROL Paramètres d’administration]**, activez **[!UICONTROL Filtrable]** pour chaque champ que les utilisateurs utilisent pour rechercher des prospects. Voir [Mapper les champs CRM](integrations.md#map-crm-fields-inbound-mapping).
 
+Les champs pris en charge comprennent les champs liés à un autre enregistrement CRM et les champs numériques. Filtrez les champs liés par le nom de l’enregistrement ; par exemple, **[!UICONTROL Campagne]** contient `Webinar` ou **[!UICONTROL Créé par]** est `Jane`. Utilisez des champs numériques, tels que **[!UICONTROL Non. des employés]**, pour limiter les prospects en fonction de la taille de l&#39;entreprise ou d&#39;autres nombres. Combinez ces conditions avec d&#39;autres filtres CRM ou utilisez-les dans le [ciblage des workflows sortants](outbound-workflows.md#step-2-configure-targeting-filters).
+
+Sur la liste **[!UICONTROL Leads]**, vous pouvez filtrer par champs à partir du contact et du compte lié d’un lead et les combiner avec des filtres de lead. Votre administrateur choisit les champs de contact et de compte filtrables, en utilisant les mêmes mappages de champs que la liste **[!UICONTROL Contacts]**.
+
 Dans **[!UICONTROL Mes contacts d’opportunité]**, vous pouvez également filtrer les contacts par champs à partir des opportunités associées, telles que l’étape, le type et la date de fermeture. Les champs d’opportunité ont des libellés tels que **[!UICONTROL Étape (opportunité)]**, qui les distinguent des champs de contact. Votre administrateur contrôle les champs d’opportunité disponibles en tant que filtres.
 
 Vous pouvez également filtrer les contacts par champs du compte associé, tel que le secteur, la région ou le type de compte. Votre administrateur choisit les champs de compte filtrables. Combinez des filtres de compte, de contact et d’opportunité pour rechercher, par exemple, des contacts ayant un rôle spécifique dans des comptes d’un secteur spécifique. Le filtrage des champs de compte est disponible pour Salesforce et Microsoft Dynamics 365. Les mêmes champs peuvent être utilisés dans le [ciblage des workflows sortants](outbound-workflows.md#step-2-configure-targeting-filters).
+
+Les champs de compte peuvent inclure des enregistrements liés, tels que le **[!UICONTROL Créé par]** du compte. Le filtrage des contacts en fonction des enregistrements liés de leur compte est disponible dans les vues **[!UICONTROL Tous]**, **[!UICONTROL Mes contacts]** et **[!UICONTROL Mes contacts d’opportunité]**.
 
 ### Filtrer par points forts marketing
 
@@ -110,7 +130,7 @@ L’option Points forts marketing est disponible dans toutes les régions de pro
 
 ## Consulter les détails du prospect
 
-Pour ouvrir le profil d’un prospect, sélectionnez-le. Examinez les signaux qui comptent avant de vous adresser à :
+Pour ouvrir le profil d’un prospect, sélectionnez-le. Consultez les informations pertinentes avant de contacter le prospect :
 
 * **Résumé de la personne par l’IA** : instantané écrit par l’IA du prospect ou du contact et de son engagement récent. Utilisez le résumé pour comprendre rapidement la personne avant de passer en revue les activités individuelles. Les résumés des personnes par IA sont disponibles sur les instances exécutant [!DNL Marketo Optimizer] Prime ou Ultimate.
 * **Liste des activités**—Liste chronologique qui affiche les 90 derniers jours d&#39;activité marketing.
@@ -121,10 +141,10 @@ Pour ouvrir le profil d’un prospect, sélectionnez-le. Examinez les signaux qu
 
 Outre le résumé de la personne IA debout, vous pouvez générer une préparation de réunion adaptée à un appel spécifique à venir à partir de l’onglet **[!UICONTROL Recherche de réunion]**, en regard de **[!UICONTROL Recherche de compte]**.
 
-La préparation de réunion associe les recherches sur le Web sur le prospect et son entreprise à des données issues d’études de cas sur des clients pairs qui utilisent le produit que vous vendez. Les points de discussion des études de cas peuvent inclure des résultats clients mesurables. Les sources sont regroupées en un seul mémoire, avec des points de discussion classés par pertinence. Chaque point de discussion permet de déterminer s’il provient d’études de cas, de recherches sur le Web ou des deux. Si aucune preuve d&#39;étude de cas pertinente n&#39;est disponible, la préparation de la réunion utilise la recherche sur le Web.
+La préparation de réunion associe les recherches sur le Web sur le prospect et son entreprise à des données issues d’études de cas sur des clients pairs qui utilisent le produit que vous vendez. Les points de discussion des études de cas peuvent inclure des résultats clients mesurables. Les sources sont regroupées en un seul mémoire, qui classe les points de discussion par pertinence. Chaque point de discussion permet de déterminer s’il provient d’études de cas, de recherches sur le Web ou des deux. Si aucune preuve d&#39;étude de cas pertinente n&#39;est disponible, la préparation de la réunion utilise la recherche sur le Web.
 
 * **Basé sur un objectif** : si le prospect est inscrit à un workflow sortant en cours d’exécution, sélectionnez-le. La préparation correspond à l’objectif de ce workflow sortant, tel que réserver une réunion ou réengager le prospect.
-* **Invite personnalisée** : saisissez ce pour quoi vous souhaitez vous préparer, par exemple `Focus on renewal risk` ou `Prepare for a technical deep dive with their IT lead`. La préparation correspond à votre invite. L’option d’invite personnalisée est disponible lorsque le prospect ne se trouve pas dans un workflow sortant en cours d’exécution.
+* **Invite personnalisée** : saisissez la rubrique pour laquelle vous souhaitez vous préparer, par exemple `Focus on renewal risk` ou `Prepare for a technical deep dive with their IT leader`. La préparation correspond à votre invite. L’option d’invite personnalisée est disponible lorsque le prospect ne se trouve pas dans un workflow sortant en cours d’exécution.
 
 Le brief continue de suivre l’objectif du workflow sortant ou l’invite personnalisée que vous choisissez. La manière dont vous générez la préparation des réunions ne change pas.
 

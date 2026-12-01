@@ -19,31 +19,30 @@ level_v2:
 topic_v2:
   - id: beb7a3c1-66ab-4786-b879-7621375b3c40
     internal-label: Email marketing
-source-git-commit: ab54d20ccc80d88c3592d89c9f43feeb062ed82c
+source-git-commit: f8c7c9fa4c2f55360bf4521a3dc6b901af985ac0
 workflow-type: tm+mt
-source-wordcount: '396'
-ht-degree: 3%
+source-wordcount: '451'
+ht-degree: 2%
 ---
 
 # Paramètres de profil
 
-Dans le volet de navigation de gauche, développez **[!UICONTROL Configuration]** et sélectionnez **[!UICONTROL Paramètres de profil]**. Utilisez ces paramètres pour gérer vos informations personnelles, la connexion par e-mail, le calendrier et la disponibilité du chat.
+Dans le volet de navigation de gauche, développez **[!UICONTROL Configuration]** et sélectionnez **[!UICONTROL Paramètres du profil]**. Utilisez ces paramètres pour gérer vos informations personnelles, la connexion par e-mail, le calendrier et la disponibilité du chat.
 
 ![Paramètres de profil](assets/profile-email-config.png)
 
 ## Paramètres d’e-mail
 
-Dans l’onglet **[!UICONTROL Paramètres de messagerie]**, configurez vos connexions par e-mail.
+Dans l’onglet **[!UICONTROL Paramètres d’e-mail]**, configurez vos connexions par e-mail.
 
-* **[!UICONTROL Connexions par e-mail]** — Sélectionnez Microsoft Outlook ou Google et suivez le processus de connexion. Voir [Connexion à Outlook](integrations.md#connect-outlook) pour connaître l&#39;accès que vous approuvez et le chemin d&#39;approbation de l&#39;administrateur, le cas échéant.
-* **[!UICONTROL Signature d&#39;email]** — Ajoutez ou mettez à jour la signature utilisée dans les emails générés. Incluez votre lien [réservation de réunion](outbound-workflows.md#meeting-booking) afin que les prospects puissent planifier du temps avec vous.
-* **[!UICONTROL Lien de réservation de réunion]** - Envoyez une invitation à une réunion dans vos e-mails. Prend l&#39;URL de la réunion.
+* **[!UICONTROL Connexions par e-mail]** — Sélectionnez Microsoft Outlook ou Google et suivez le processus de connexion. Consultez [Connexion à Outlook](integrations.md#connect-outlook) pour connaître l&#39;accès que vous approuvez et le chemin d&#39;approbation de l&#39;administrateur, le cas échéant.
+* **[!UICONTROL Signature d&#39;e-mail]** — Ajoutez ou mettez à jour la signature utilisée dans les e-mails générés.
 
 ### Contexte de rédaction des emails
 
-![Contexte des emails](assets/profile-email-instructions.png)
+![Contexte d’e-mail](assets/profile-email-instructions.png)
 
-Utilisez **[!UICONTROL contexte de rédaction des e-mails]** pour définir le ton, la structure et le style des e-mails, afin que ceux-ci soient cohérents.
+Utilisez **[!UICONTROL le contexte de rédaction des e-mails]** pour définir le ton, la structure et le style des e-mails, afin que les e-mails soient cohérents.
 
 Écrivez votre contexte en Markdown simple dans la zone **[!UICONTROL Contexte de rédaction d’e-mail]**.
 Utilisez-la pour définir :
@@ -59,11 +58,15 @@ Par défaut, les brouillons utilisent un contexte de style maison, de sorte que 
 
 ## Configuration du calendrier
 
-Définissez votre fuseau horaire et votre disponibilité dans l’onglet **[!UICONTROL Configuration du calendrier]**.
+La connexion à un calendrier configure votre page de réservation personnelle et votre lien de réservation dans [!DNL Adobe Marketo Qualifier]. Les prospects voient vos heures d’ouverture dans leur propre fuseau horaire. Marketo Qualifier ajoute le lien de réservation à vos e-mails de sensibilisation. Vous n’avez donc pas besoin de créer ou de coller une URL de planification.
 
-* **[!UICONTROL Connexion au calendrier]**—Sélectionnez **[!UICONTROL Connexion]** et suivez le processus de connexion à Microsoft.
-* **[!UICONTROL E-mail de confirmation de réunion]**—Définissez l&#39;objet et le corps de l&#39;e-mail de confirmation qu&#39;un prospect reçoit après avoir réservé une réunion.
-* **[!UICONTROL Préférences]** : définissez la durée de réunion par défaut et la marge entre les réunions.
+Dans l&#39;onglet **[!UICONTROL Configuration du calendrier]**, connectez votre calendrier et configurez les préférences de réunion.
+
+* **[!UICONTROL Connexion au calendrier]** : sélectionnez **[!UICONTROL Se connecter à Outlook]** ou **[!UICONTROL Se connecter à Google]** et suivez le processus de connexion.
+* **[!UICONTROL E-mail de confirmation de réunion]**—Définissez l&#39;objet et le corps de l&#39;e-mail de confirmation qu&#39;un prospect reçoit après avoir réservé une réunion. Pour ajouter un lien Équipes à la réunion, sélectionnez **[!UICONTROL Inclure le lien de la réunion Microsoft Teams]**.
+* **[!UICONTROL Préférences]** : définissez la durée de la réunion par défaut et la marge entre les réunions.
+
+Les heures d&#39;ouverture suivent les paramètres de [disponibilité du calendrier](#calendar-availability). Pour connaître l&#39;expérience de réservation des prospects et la manière dont les réservations sont enregistrées, consultez [Réservation de réunion](outbound-workflows.md#meeting-booking).
 
 Si vous déconnectez votre calendrier :
 
@@ -75,8 +78,8 @@ Si vous déconnectez votre calendrier :
 
 La disponibilité de votre calendrier dans Adobe Marketo Qualifier repose sur deux entrées :
 
-* Votre calendrier professionnel connecté, tel qu’Outlook ou Gmail
-* Les règles de disponibilité et de créneau horaire dans **[!UICONTROL configuration du calendrier]**
+* Votre calendrier Outlook ou Google connecté
+* Les règles de disponibilité et de créneau horaire dans **[!UICONTROL Disponibilité du calendrier]**
 
 Marketo Qualifier lit le statut de disponibilité, et non les détails de l’événement, à partir du calendrier connecté. Il associe ce statut à vos règles afin de déterminer les créneaux horaires que les prospects peuvent réserver.
 
@@ -92,6 +95,6 @@ Vous pouvez configurer les éléments suivants :
 
 >[!MORELIKETHIS]
 >
->* [Workflows sortants](outbound-workflows.md)
+>* [Workflows Sortants](outbound-workflows.md)
 >* [Intégrations](integrations.md)
 >* [Tâches](tasks.md)

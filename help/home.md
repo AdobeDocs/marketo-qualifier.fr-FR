@@ -21,9 +21,9 @@ level_v2:
 topic_v2:
   - id: bbbea26f-9621-49eb-9ab8-e06fb3bbce8c
     internal-label: Artificial intelligence
-source-git-commit: df256cf271296b82fab2ed10725a0d6bd165e05b
+source-git-commit: f8c7c9fa4c2f55360bf4521a3dc6b901af985ac0
 workflow-type: tm+mt
-source-wordcount: '553'
+source-wordcount: '555'
 ht-degree: 17%
 ---
 
@@ -39,7 +39,7 @@ L&#39;application fait partie de la famille de produits [!DNL Marketo], avec [!D
 * **Créez des listes cibles avec [Audience intelligente (Beta)](smart-audience.md)** en décrivant les comptes en langage clair, en ajoutant des données CRM et des signaux de croissance, et en examinant les prospects notés pour un workflow sortant.
 * **Créez des workflows sortants pilotés par les objectifs** dans lesquels l’IA propose une cadence et rédige des e-mails personnalisés pour chaque prospect.
 * **Traitez les communications externes dans une file d&#39;attente** pour les appels téléphoniques, LinkedInMails et les révisions d&#39;e-mail.
-* **Réservez automatiquement des réunions** en connectant votre calendrier et en insérant un lien de réservation personnel dans votre cadence.
+* **Réservez des réunions automatiquement** en connectant votre calendrier. Votre lien de réservation personnel est ajouté aux e-mails de sensibilisation.
 * **Informez les activités de sensibilisation de l’IA avec vos propres ressources** en créant un guide dans le Centre de connaissances.
 * **Posez vos questions en langage naturel** avec le Module de conversation sur l’IA, qui utilise vos données de gestion de la relation client, d’engagement et de centre de connaissances.
 * **Suivez les performances de la sensibilisation** avec des rapports de réservation de réunions et d’e-mails.

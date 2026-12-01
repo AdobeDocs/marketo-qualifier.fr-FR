@@ -22,9 +22,9 @@ level_v2:
 topic_v2:
   - id: aa2f3246-cb95-4b30-8899-fdf7d73550cc
     internal-label: Reporting
-source-git-commit: fcdc5d36cbb1500cf984e1439291aa8dbf17b72b
+source-git-commit: f8c7c9fa4c2f55360bf4521a3dc6b901af985ac0
 workflow-type: tm+mt
-source-wordcount: '404'
+source-wordcount: '477'
 ht-degree: 0%
 ---
 
@@ -32,57 +32,61 @@ ht-degree: 0%
 
 Pour suivre l’activité sortante et les résultats au sein de votre équipe, sélectionnez **[!UICONTROL Performances sortantes]** dans le volet de navigation de gauche. Le tableau de bord comporte deux vues : **[!UICONTROL Performances de l’organisation]** et **[!UICONTROL Performances de la campagne]**.
 
-![Performance sortante](assets/outbound-performance.png){width="800" zoomable="yes"}
+![Performances Sortantes](assets/outbound-performance.png){width="800" zoomable="yes"}
 
 ## Filtre et période
 
 Ces commandes s’appliquent à la fois aux vues et à tous les onglets :
 
-* **[!UICONTROL Filtres]** : pour limiter le tableau de bord par membre de l’équipe et campagne, sélectionnez **[!UICONTROL Filtres]**.
+* **[!UICONTROL Filtres]** : pour affiner le tableau de bord par membre de l’équipe et campagne, sélectionnez **[!UICONTROL Filtres]**.
 * **[!UICONTROL Période]** : sélectionnez une période de création de rapports de 7, 15, 30, 60, 90, 180 ou 365 jours.
 
 ## Performances de l’organisation
 
-**[!UICONTROL Performances de l’organisation]** établit des rapports sur l’activité sortante et les résultats dans l’équipe. Il comporte trois onglets : **[!UICONTROL Aperçu]**, **[!UICONTROL E-mails]** et **[!UICONTROL Tâches]**.
+**[!UICONTROL Performances de l’organisation]** Rapports sur l’activité sortante et les résultats dans l’équipe. Il comporte trois onglets : **[!UICONTROL Aperçu]**, **[!UICONTROL E-mails]** et **[!UICONTROL Tâches]**.
 
 ### Onglet Aperçu
 
 L’onglet **[!UICONTROL Aperçu]** résume les résultats sortants. Cliquez sur l’une des cases pour afficher le graphique avec ces informations.
 
-* **Mosaïques** : pipeline, engagement dans les e-mails et activité manuelle, chacun avec une tendance à la modification par rapport à la période précédente.
+* **Mosaïques** : pipeline, engagement dans les e-mails et activité manuelle, chacun avec une tendance différente de la période précédente.
 * **Graphique de tendance des performances** : performances sortantes sur la période sélectionnée.
-* Tableau **[!UICONTROL Activité de l’équipe]** : activité classée par représentant.
+* Tableau **[!UICONTROL Activité de l&#39;équipe]** : activité classée par représentant.
 * **Total des prospects** : nombre total de prospects, et pas seulement des prospects actifs, afin que le volume sortant total ne soit pas sous-estimé.
 
 ### Onglet E-mails
 
-L’onglet **[!UICONTROL E-mails]** indique le volume et l’efficacité des e-mails :
+L’onglet **[!UICONTROL E-mails]** fournit des rapports sur le volume et l’efficacité des e-mails :
 
-* **Mosaïques** : taux d’ouverture et de clics, affichés par défaut, afin que les performances soient comparables entre les campagnes de différents volumes. Pour afficher le nombre brut d’e-mails envoyés, ouverts, ayant fait l’objet d’un clic et auxquels une réponse a été donnée, sélectionnez le bouton (bascule).
+* **Mosaïques** : taux d’ouverture et taux de clics, affichés par défaut afin que les performances soient comparables entre les campagnes de différents volumes. Pour afficher le nombre brut d’e-mails envoyés, ouverts, ayant fait l’objet d’un clic et auxquels une réponse a été donnée, sélectionnez le bouton (bascule).
 * **Graphique de tendance hebdomadaire des e-mails** : activité E-mail par semaine.
-* Tableau des performances des e-mails par représentant.
+* Tableau des performances des e-mails par représentant. Recherchez dans le tableau un membre de l’équipe pour trouver les résultats de son e-mail sans faire défiler la liste complète.
 
 Marketo Qualifier attribue des statuts distincts aux réponses d&#39;absence du bureau et aux bounces afin que vous puissiez les distinguer de l&#39;engagement des prospects.
 
 ### Onglet Tâches
 
-L’onglet **[!UICONTROL Tâches]** rend compte de la portée manuelle :
+L’onglet **[!UICONTROL Tâches]** génère des rapports sur la portée manuelle :
 
-* **Mosaïques** : finalisation des appels téléphoniques et des messages LinkedIn, y compris le taux d’achèvement.
-* **Graphique de tendance des tâches** : achèvement de la tâche sur la période sélectionnée.
+* **Mosaïques** : fin des appels téléphoniques et des messages LinkedIn, y compris le taux d’achèvement.
+* **Graphique de tendance de tâche** : achèvement de la tâche sur la période sélectionnée.
 * Table des tâches par représentant.
 
 ## Performances de la campagne
 
-**[!UICONTROL Performances de la campagne]** génère des rapports sur les résultats sortants par campagne de workflow sortante :
+**[!UICONTROL Performances de la campagne]** rend compte des résultats sortants par campagne de workflow sortante :
 
-* **Mosaïques d’indicateurs clés de performance** : prospects actifs, taux d’ouverture, taux de clics, taux de réponse et réunions réservées. Le système affiche par défaut le taux d’ouverture et de clic afin que les performances soient comparables entre les campagnes de différents volumes. Pour afficher les nombres bruts à la place, sélectionnez le bouton (bascule).
-* **Graphique de tendance des mesures Campaign** : KPI de la campagne sur la période sélectionnée.
-* **[!UICONTROL Campagnes]** tableau : activité E-mail, réunion, appel et Message LinkedIn pour chaque campagne. Pour afficher les détails au niveau du représentant d’une campagne, développez sa ligne.
+* **Mosaïques d’indicateurs de performance clés** : prospects actifs, taux d’ouverture, taux de clics, taux de réponse et réunions réservées. Le système affiche par défaut le taux d’ouverture et de clic afin que les performances soient comparables entre les campagnes de différents volumes. Pour afficher les nombres bruts à la place, sélectionnez le bouton (bascule).
+* **Graphique de tendance des mesures de campagne** : KPI de la campagne sur la période sélectionnée.
+* **[!UICONTROL Table des]** campagnes : e-mail, réunion, appel et activité de message LinkedIn pour chaque campagne. Pour afficher les détails au niveau du représentant d’une campagne, développez sa ligne.
 
-Voir [Réservation de réunion](outbound-workflows.md#meeting-booking) pour savoir comment les réservations sont générées.
+## Réunions planifiées
+
+**[!UICONTROL Réunions réservées]** comptabilise les réservations effectuées sur les pages de réservation personnelles des représentants, y compris les réservations via les liens transférés. Chaque réservation est liée au workflow sortant et est représentée par celui-ci. Si un prospect transmet l’e-mail d’un représentant et qu’un collègue effectue une réservation par le biais du lien, la réservation est comptabilisée pour ce représentant.
+
+Voir [Réservation de réunion](outbound-workflows.md#meeting-booking) pour l’expérience de réservation et la liste des réunions réservées.
 
 >[!MORELIKETHIS]
 >
->* [Workflows sortants](outbound-workflows.md)
+>* [Workflows Sortants](outbound-workflows.md)
 >* [Tâches](tasks.md)

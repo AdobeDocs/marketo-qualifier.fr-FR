@@ -9,15 +9,22 @@ product_v2:
 role_v2:
   - id: b69b2659-1057-424e-8fc5-ed9e016dc554
     internal-label: User
-source-git-commit: adcfe279f38ca319589612820351c48af750bad9
+source-git-commit: f8c7c9fa4c2f55360bf4521a3dc6b901af985ac0
 workflow-type: tm+mt
-source-wordcount: '821'
-ht-degree: 10%
+source-wordcount: '1069'
+ht-degree: 9%
 ---
 # Notes de mise à jour d’[!DNL Adobe Marketo Qualifier]
 
 ## Version de novembre 2026
 
+* Afficher les détails de chaque contact lié au prospect dans la liste des prospects, filtrer les prospects par contact et champ de compte et personnaliser les e-mails envoyés aux prospects avec jetons de contact et de compte. [En savoir plus](prospects.md#show-contact-details-in-the-leads-list).
+* Sélectionnez les prospects en bloc lorsque vous les ajoutez à un workflow sortant ou approuvez leurs e-mails. Utilisez la touche Maj enfoncée pour sélectionner une plage lors de l’ajout de prospects. [En savoir plus](outbound-workflows.md#step-5-add-prospects-and-start-email-generation).
+* Les réunions réservées, LinkedInMails et les appels téléphoniques des workflows sortants apparaissent désormais sous la forme d’activités dans [!DNL Marketo Engage], de sorte que les marketeurs peuvent les utiliser dans les listes intelligentes, les déclencheurs et les rapports. [En savoir plus](integrations.md#configure-activity-sync-outbound-mapping).
+* Décrivez les comptes d’audience intelligente (Beta) avec vos propres champs de compte CRM, y compris les champs personnalisés et les valeurs de la liste de sélection de votre entreprise, telles que le secteur. [En savoir plus](smart-audience.md#describe-and-preview-accounts).
+* Recherchez des membres de l’équipe dans l’onglet E-mails de la fonctionnalité Performances sortantes pour trouver rapidement les résultats des e-mails d’un représentant. [En savoir plus](performance.md#emails-tab).
+* Les prospects réservent désormais des réunions sur votre propre page de réservation dans [!DNL Adobe Marketo Qualifier], avec les heures d’ouverture de votre calendrier Outlook ou Google indiquées dans leur fuseau horaire. Votre lien de réservation est ajouté aux e-mails de sensibilisation pour vous, chaque réservation est comptabilisée, y compris les réservations provenant des e-mails transférés, et les réunions réservées sont répertoriées au même endroit. [En savoir plus](outbound-workflows.md#meeting-booking).
+* Les champs CRM qui renvoient à un autre enregistrement, comme Propriétaire, Créé par, Campagne et Compte parent, affichent désormais le nom de l’enregistrement dans les listes de prospects, sur les pages de prospects et dans la personnalisation des e-mails. Les administrateurs peuvent rendre les champs liés et numériques filtrables, de sorte que les représentants puissent filtrer les prospects par nom, filtrer les contacts en fonction des enregistrements liés de leur compte et filtrer par des nombres tels que Non. des employés. [En savoir plus](prospects.md#filter-and-find-prospects).
 * Envoyez des prospects de [!DNL Marketo Engage] à [!DNL Marketo Qualifier] en ajoutant l’étape de flux **[!UICONTROL Envoyer à Marketo Qualifier]** à n’importe quel déclencheur ou campagne dynamique par lots, sans webhook ni informations d’identification d’API à configurer. Les leads qui correspondent à un workflow sortant sont recommandés à leur propriétaire pour révision. [En savoir plus](marketing-highlights-setup.md).
 * Décrivez en langage clair les personnes que vous souhaitez cibler et transformez-les en filtres de prospect et de contact CRM, utilisez chaque filtre de prospects et de contacts dans le ciblage des workflows sortants et prévisualisez les prospects correspondants avant d’enregistrer. [En savoir plus](outbound-workflows.md#step-2-configure-targeting-filters).
 * Filtrez les prospects par plusieurs valeurs à la fois dans les champs de texte tels que l’intitulé de la fonction et l’adresse électronique, avec jusqu’à cinq valeurs par filtre. [En savoir plus](prospects.md#filter-and-find-prospects).
