@@ -21,15 +21,19 @@ topic_v2:
     internal-label: Artificial intelligence
   - id: beb7a3c1-66ab-4786-b879-7621375b3c40
     internal-label: Email marketing
-source-git-commit: 2185b47c53a2382dc2e6baa8bf62bb3118c4410a
+source-git-commit: d869dc2cd17714a4ce23c39c625cb70dbbe00036
 workflow-type: tm+mt
-source-wordcount: '3496'
+source-wordcount: '4244'
 ht-degree: 0%
 ---
 
 # Workflows sortants
 
 Un workflow sortant est une cadence de diffusion pilotée par les objectifs. Vous définissez l’objectif et les critères de ciblage. L’IA propose ensuite une cadence multipoint et écrit du contenu d’e-mail personnalisé pour chaque prospect. Avant d’activer le rythme, passez en revue et approuvez chaque e-mail.
+
+Pour parcourir vos workflows, sélectionnez **[!UICONTROL Workflows sortants]** dans le volet de navigation de gauche.
+
+![Page de destination des workflows sortants avec l’onglet Parcourir et le tableau des workflows](assets/outbound-workflows-default.png){width="800" zoomable="yes"}
 
 Un workflow sortant connecte quatre éléments :
 
@@ -50,7 +54,8 @@ L’IA utilise l’objectif pour suggérer des filtres de ciblage, concevoir la 
 | **Invite de point de contact** | Instructions que l’IA suit lors de la génération de l’objet et du corps d’un e-mail pour un prospect, notamment le ton, la longueur, le focus et le call to action. |
 | **Cadence** | La séquence complète des points de contact : combien, dans quel ordre et à quels jours. |
 | **Filtre de ciblage** | Une condition qui limite le workflow sortant à un sous-ensemble de prospects. |
-| **Brouillon** | Un e-mail généré qui est prêt pour la révision mais pas encore approuvé. |
+| **Brouillon** | Un e-mail généré qui n’est pas encore approuvé. Chaque brouillon indique s’il a passé toutes les vérifications de qualité ou s’il nécessite des modifications. |
+| **Contrôles qualité** | Vérifie que les brouillons générés par le score respectent les instructions, la qualité d’écriture et le formatage avant approbation. |
 | **Raisonnement** | L’IA explique comment elle a écrit un e-mail donné, y compris les signaux et les sources de données qu’elle a utilisés. |
 | **Inscription** | la validation des brouillons d’un prospect, qui active le rythme et met en file d’attente les e-mails à envoyer pendant la fenêtre d’envoi du workflow sortant ; |
 
@@ -161,7 +166,7 @@ La section **[!UICONTROL Paramètres]** contrôle le fonctionnement du workflow 
 1. Vérifiez le **[!UICONTROL nom du workflow sortant]** et modifiez-le si nécessaire.
 1. Dans **[!UICONTROL Nombre maximal de prospects par workflow sortant]**, confirmez le nombre maximal de prospects que le workflow sortant peut gérer à la fois.
 1. Définissez la **[!UICONTROL fenêtre d’envoi]** pour les heures pendant lesquelles l’envoi de courriers électroniques sortants est autorisé.
-1. Sélectionnez les jours de la semaine où les e-mails peuvent être envoyés. Pour éviter les envois de week-end, sélectionnez uniquement les jours de la semaine au lieu d’utiliser un paramètre **[!UICONTROL Ignorer les week-ends]** distinct.
+1. Select jours de la semaine où les e-mails peuvent être envoyés. Pour éviter les envois de week-end, sélectionnez uniquement les jours de la semaine au lieu d’utiliser un paramètre **[!UICONTROL Ignorer les week-ends]** distinct.
 1. Choisissez si vous souhaitez envoyer pendant les heures les plus actives de chaque prospect.
 1. Pour arrêter automatiquement les points de contact de suivi une fois qu’un prospect réserve une réunion, activez **[!UICONTROL Pause de la réservation de réunion]**.
 1. Choisissez d&#39;utiliser le fuseau horaire de chaque prospect ou le fuseau horaire du workflow sortant **[!UICONTROL Fuseau horaire]** pour l&#39;envoi. Si vous utilisez le fuseau horaire du workflow sortant, vérifiez qu’il correspond à votre audience.
@@ -191,7 +196,9 @@ Vous pouvez également ajouter des prospects à un workflow sortant existant à 
 
 1. Pour commencer la génération d’e-mails par prospect, sélectionnez **[!UICONTROL Suivant : vérifier les points de contact]**.
 
-L’IA génère un e-mail personnalisé pour chaque prospect et point de contact d’e-mail sélectionné. Les points de contact Phone et LinkedInMail restent des étapes planifiées. Pour continuer à travailler pendant la génération, sélectionnez **[!UICONTROL Notifier lorsque vous êtes prêt]**.
+L’IA génère un e-mail personnalisé pour chaque prospect et point de contact d’e-mail sélectionné. Les points de contact Phone et LinkedInMail restent des étapes planifiées.
+
+La page **[!UICONTROL Vérifier les points de contact]** affiche la progression à mesure que les brouillons sont écrits, vérifiés et notés. Le **[!UICONTROL Résumé de génération]** indique le nombre de brouillons de prospects prêts alors que les autres sont en cours de rédaction. Le graphique se remplit au fur et à mesure que les vérifications se terminent et la page est automatiquement mise à jour sans actualisation. Pour continuer à travailler pendant la génération, sélectionnez **[!UICONTROL Notifier lorsque vous êtes prêt]**.
 
 Pour chaque prospect, l’IA associe l’invite de point de contact aux données de personne et de compte, à l’historique d’engagement et aux actualités récentes afin de produire une ligne d’objet et un corps.
 
@@ -201,23 +208,63 @@ Les e-mails peuvent également être générés dans la langue du prospect, avec
 
 ## Consulter et affiner les e-mails générés
 
-Une fois la génération terminée, la vue détaillée du workflow sortant vous invite à consulter les brouillons. [!DNL Marketo Qualifier] n&#39;envoie pas d&#39;e-mail tant que vous ne l&#39;avez pas approuvé.
+La page **[!UICONTROL Vérifier les points de contact]** vous aide à trouver les brouillons qui nécessitent de l’attention avant d’approuver la diffusion. [!DNL Marketo Qualifier] vérifie les brouillons générés et réécrit automatiquement un brouillon pour lequel un contrôle qualité n&#39;a pas été effectué, puis le vérifie à nouveau. S’il manque toujours un chèque, le prospect est marqué pour révision. Les prospects identifiés ne peuvent pas être approuvés et leurs e-mails ne sont pas envoyés tant que vous n&#39;avez pas corrigé les brouillons ou [ignorer la révision](#skip-review-for-a-flagged-prospect).
 
-Avant qu&#39;un brouillon ne soit soumis à révision, [!DNL Marketo Qualifier] le vérifie par rapport aux directives de qualité. En cas d’échec, le brouillon est réécrit à l’aide de commentaires spécifiques et vérifié à nouveau. Les mêmes directives guident le premier brouillon, de sorte que la plupart des e-mails y répondent lors de la première passe. Ces contrôles permettent de garantir que :
+1. Pour ouvrir les **[!UICONTROL points de contact de révision]** dans la vue détaillée du workflow sortant, sélectionnez **[!UICONTROL Vérifier les brouillons]** dans la bannière.
+1. Consultez le **[!UICONTROL Résumé de la génération]**. Il indique le pourcentage et le nombre de prospects dont les brouillons ont passé chaque vérification, avec des prospects regroupés par préparation.
 
-* Le corps de l’e-mail contient uniquement le message pour le prospect, sans notes internes, raisonnement ni références sources.
-* Une demande de réunion s’affiche uniquement lorsque votre calendrier est connecté dans [Paramètres de profil](profile-settings.md#calendar-configuration) et que l’invite de point de contact demande une demande de réunion.
-* Les listes à puces sont correctement formatées.
-* L’e-mail évite les modèles de sondage AI, y compris les tirets, les listes de trois, le phrasé « pas seulement X, mais Y » et les clichés.
+   ![Résumé de la génération avec des groupes et des scores de préparation au brouillon pour cinq contrôles qualité](assets/review-touchpoints-quality-checks.png){width="800" zoomable="yes"}
 
-Vous révisez, modifiez et approuvez toujours chaque e-mail avant son envoi. Le raisonnement, les modifications directes et **[!UICONTROL Générer avec l’IA]** fonctionnent comme auparavant.
+1. Pour cibler la liste des prospects, sélectionnez un groupe :
 
-1. Dans la vue détaillée du workflow sortant, sélectionnez **[!UICONTROL Vérifier les brouillons]** dans la bannière.
-1. L’étape **[!UICONTROL Vérifier les points de contact]** comporte deux onglets :
-   * **[!UICONTROL Prêt pour la révision]**—E-mails dont la génération est terminée.
-   * **[!UICONTROL Génération en cours]**—E-mails en cours d&#39;écriture.
-1. Pour charger les points de contact d’un prospect sur la droite, sélectionnez son nom dans la liste de gauche.
-1. Pour développer un point de contact et lire l’objet et le corps complets, utilisez son chevron (**>**).
+   * **[!UICONTROL Réussite de toutes les vérifications]** : chaque brouillon a réussi chaque vérification de qualité.
+   * **[!UICONTROL Indicateur pour révision]** : au moins un brouillon comporte un contrôle à réviser et à corriger avant l’envoi.
+   * **[!UICONTROL Non généré]** : impossible d&#39;écrire les brouillons. Pour en savoir plus, sélectionnez le prospect.
+
+1. Pour charger les points de contact d’un prospect sur la droite, sélectionnez son nom dans la liste de gauche. Pour revenir à la liste complète, sélectionnez **[!UICONTROL Afficher tous les prospects]**.
+1. Pour lire l’objet et le corps complets d’un point de contact, développez-les.
+
+### Vérifier les contrôles qualité
+
+Le graphique **[!UICONTROL Contrôles de qualité]** évalue les brouillons de 0 à 100 sur cinq contrôles :
+
+* **[!UICONTROL Correspondance des instructions de workflow]** : niveau de conformité du brouillon avec les instructions de point de contact, les affirmations factuelles étant étayées par les informations disponibles.
+* **[!UICONTROL Correspondance d’instructions personnalisées]** : dans quelle mesure le brouillon suit-il vos instructions personnalisées en termes de ton, de libellé et de style d’écriture ?
+* **[!UICONTROL Préparation à la copie]** : indique si l’objet et le corps contiennent la copie terminée pour le destinataire, avec la personnalisation résolue et le matériel interne exclu.
+* **[!UICONTROL Style d&#39;écriture naturel]** : permet d&#39;éviter la langue mise en forme et les expressions conventionnelles.
+* **[!UICONTROL Correction du formatage]** : indique si le brouillon évite les tirets EM et les listes rompues non demandés et inclut des liens de réunion correctement placés et formatés, le cas échéant.
+
+Pour déterminer où les brouillons doivent être retravaillés, comparez **[!UICONTROL Tous les prospects]**, **[!UICONTROL Tous les contrôles réussis]** et **[!UICONTROL Marqués pour révision]**. Pour voir ce qu’une vérification mesure et comment chaque groupe a obtenu un score, pointez sur la vérification.
+
+Chaque point de contact affiche **[!UICONTROL Réussite à toutes les vérifications]** ou **[!UICONTROL Modifications nécessaires]**. Pour un prospect marqué, une bannière identifie le nombre de vérifications à réviser et fournit des liens vers les étapes affectées.
+
+1. Pour ouvrir le point de contact concerné, sélectionnez son lien d’étape dans la bannière.
+1. Développez le point de contact marqué **[!UICONTROL Modifications nécessaires]**.
+1. Dans le **[!UICONTROL Raisonnement]**, passez en revue le **[!UICONTROL devis du brouillon]**, le **[!UICONTROL Problème]** et le **[!UICONTROL correctif suggéré]**.
+1. Modifiez ou réécrivez le brouillon, puis passez en revue le résultat avant de l’approuver.
+
+### Ignorer la révision pour un prospect avec indicateur
+
+Ne passez pas la révision uniquement après avoir lu les brouillons signalés et décidé qu’ils peuvent être envoyés tels quels. La révision ignorée remplace les vérifications marquées et marque le prospect **[!UICONTROL Approuvé et prêt à envoyer]**.
+
+1. Select du prospect marqué et lecture des points de contact affectés.
+1. Select **[!UICONTROL Ignorer la révision]** dans la bannière.
+1. Vérifiez la confirmation et confirmez que vous souhaitez ignorer la révision.
+
+L’action est enregistrée dans l’**[!UICONTROL activité]** du prospect. Pour l’annuler, sélectionnez **[!UICONTROL Annuler]** dans le message de confirmation.
+
+### Réécrire les brouillons pour les prospects sélectionnés
+
+Pour modifier les brouillons de plusieurs prospects sans redémarrer le workflow sortant, utilisez **[!UICONTROL Réécrire]**.
+
+1. Dans **[!UICONTROL Vérifier les points de contact]**, sélectionnez les prospects à l’aide de leurs cases à cocher.
+1. Select **[!UICONTROL Réécrire]**.
+1. Pour les prospects disposant de brouillons existants, choisissez tous les points de contact ou des points de contact spécifiques. Ajoutez des instructions personnalisées si nécessaire, telles que `Focus on the prospect's recent funding round`.
+1. Confirmez la réécriture, puis passez en revue les nouveaux brouillons et les résultats du contrôle qualité.
+
+Pour les prospects dans **[!UICONTROL Non généré]**, la réécriture génère des brouillons pour tous les points de contact à l’aide des instructions de point de contact du workflow sortant. Vous pouvez sélectionner ces prospects en même temps que ceux qui ont déjà des brouillons. Votre sélection de points de contact et vos instructions personnalisées s’appliquent aux brouillons existants ; les autres prospects reçoivent des brouillons pour tous les points de contact.
+
+Pour réécrire un seul e-mail dans l’éditeur, utilisez plutôt **[!UICONTROL Générer avec l’IA]**.
 
 ### Lire le raisonnement de l’IA
 
@@ -252,6 +299,8 @@ Pour les modifications structurelles ou de mise en évidence, utilisez **[!UICON
 
 La validation active le rythme d’un prospect. Le système n’envoie pas d’e-mails à un prospect tant que vous ne l’avez pas approuvé et inscrit.
 
+Pour un prospect marqué, corrigez les brouillons avant approbation ou utilisez [Ignorer la révision](#skip-review-for-a-flagged-prospect) pour remplacer les contrôles marqués. La révision ignorée marque le prospect **[!UICONTROL approuvé et prêt à être envoyé]**.
+
 1. Dans **[!UICONTROL Points de contact de révision]**, sélectionnez les prospects dont vous avez révisé les e-mails et qui sont prêts à les envoyer.
 
    Utilisez des cases à cocher individuelles ou la case à cocher Tout sélectionner. Vérifiez le nombre de prospects sélectionnés, désélectionnez ceux que vous n’êtes pas prêt à approuver ou effacez la sélection et recommencez.
@@ -260,7 +309,7 @@ La validation active le rythme d’un prospect. Le système n’envoie pas d’e
 
 La sélection des prospects n’approuve pas leurs e-mails et n’envoie pas de sensibilisation. Les exigences d’approbation et d’éligibilité s’appliquent aux sélections en bloc comme à chaque prospect.
 
-Les e-mails approuvés sont envoyés en fonction des jours sélectionnés du workflow sortant, de la fenêtre d’envoi, de l’option des heures actives et du paramètre de fuseau horaire. Un point de contact à retard nul envoie immédiatement ; un point de contact sur deux suit son retard configuré. Les prospects non approuvés sont toujours dans **[!UICONTROL Prêt pour la révision]**.
+Les e-mails approuvés sont envoyés en fonction des jours sélectionnés du workflow sortant, de la fenêtre d’envoi, de l’option des heures actives et du paramètre de fuseau horaire. Un point de contact à retard nul envoie immédiatement ; un point de contact sur deux suit son retard configuré. Les prospects en attente d’approbation restent disponibles dans les **[!UICONTROL points de contact de révision]**, regroupés sous **[!UICONTROL Réussite de toutes les vérifications]** ou **[!UICONTROL Indicateur de révision]**. Les prospects sans brouillons apparaissent sous **[!UICONTROL Non généré]**.
 
 ## Partage d’un workflow sortant
 
@@ -277,6 +326,7 @@ Lorsque vous inscrivez des prospects à un workflow sortant partagé, choisissez
 Utilisez ces filtres pour que les workflows sortants partagés et les résultats restent ciblés :
 
 * Sur **[!UICONTROL les prospects engagés]** et **[!UICONTROL les performances]**, utilisez **[!UICONTROL Inscrit par]** pour filtrer les prospects par l’utilisateur qui les a inscrits. Le filtre correspond par défaut aux prospects que vous avez inscrits.
+* Dans l’onglet **[!UICONTROL Aperçu]** de la page Workflows sortants, utilisez **[!UICONTROL Inscrit par]** pour filtrer les résultats. Voir [Aperçu des workflows sortants](#review-the-outbound-workflows-overview).
 * Sur l’onglet **[!UICONTROL Parcourir]**, utilisez le filtre de partage pour sélectionner **[!UICONTROL Partagé par moi]**, **[!UICONTROL Partagé avec moi]**, **[!UICONTROL Privé]** ou **[!UICONTROL Tous]**.
 
 ## Vérifier et envoyer les brouillons de réponses de l’IA
@@ -323,6 +373,29 @@ Pour modifier les points de contact d’un workflow sortant en cours d’exécut
 
 Sur la page **[!UICONTROL Workflows sortants]**, l’onglet **[!UICONTROL Parcourir]** répertorie tous les workflows sortants disponibles. Chaque carte affiche l’objectif, les points de contact configurés et les mesures de performances. Utilisez cette vue pour surveiller les workflows sortants, réviser les brouillons, ajouter des prospects ou dupliquer un workflow.
 
+### Présentation des workflows sortants
+
+Pour afficher les résultats sur les workflows sortants, sélectionnez l’onglet **[!UICONTROL Aperçu]** sur la page **[!UICONTROL Workflows sortants]**.
+
+![Présentation des workflows sortants avec le filtre Inscrit par effacé pour afficher les résultats à l’échelle de l’organisation](assets/outbound-workflows-overview.png){width="800" zoomable="yes"}
+
+Le filtre **[!UICONTROL Inscrit par]** vous est affecté par défaut pour chaque utilisateur, y compris les administrateurs. Pour afficher les résultats pour l’ensemble de l’organisation, effacez le filtre. Utilisez la période **[!UICONTROL Time period]** pour choisir la fenêtre de création de rapports.
+
+La présentation comprend les mosaïques suivantes :
+
+* **[!UICONTROL Prospects actifs]**
+* **[!UICONTROL E-mails envoyés]**
+* **[!UICONTROL Ouvertures d’e-mails]**
+* **[!UICONTROL Clics par e-mail]**
+* **[!UICONTROL Réponses aux e-mails]**
+* **[!UICONTROL Réunions réservées]**
+
+Le graphique **[!UICONTROL Activité au fil du temps]** montre l&#39;engagement des e-mails et les réunions réservées sur la période sélectionnée. **[!UICONTROL L’engagement du prospect]** affiche les prospects engagés, actifs et terminés.
+
+Les vignettes, le graphique et le nombre de prospects engagés et actifs suivent le filtre **[!UICONTROL Inscrits par]** et la période sélectionnée. **[!UICONTROL Les prospects terminés]** sont un comptage à tout moment et ne suivent pas ces contrôles.
+
+Pour le même filtre et la même période, les **[!UICONTROL prospects actifs]** et les **[!UICONTROL réunions réservées]** correspondent à l’onglet **[!UICONTROL Aperçu]** dans [Performances sortantes](performance.md#overview-tab). Les réunions réservées comptabilisent les réservations effectuées pendant la période sélectionnée, plutôt que les prospects dont le statut actuel est Réunion réservée.
+
 ## Boîte d’envoi d’e-mail
 
 La [boîte d&#39;envoi d&#39;e-mails](email-outbox.md) répertorie les e-mails automatisés envoyés en votre nom et les réponses.
@@ -346,10 +419,11 @@ Les réunions réservées sont également enregistrées sur la personne correspo
 ## Bonnes pratiques relatives au workflow sortant
 
 * **Définir un objectif spécifique.** Le ciblage, la cadence et les e-mails dérivent tous de l’objectif . Indiquez le résultat que vous souhaitez que le workflow sortant atteigne.
-* **Finalisez les invites de point de contact avant la génération par prospect.** Après la génération en bloc, les modifications sont généralement apportées un prospect à la fois.
-* **Utilisez le raisonnement comme contrôle de qualité.** Si le mauvais signal est mis en évidence ou si un signal approprié est manquant, modifiez l’e-mail ou révisez l’invite de point de contact et régénérez la cadence.
+* **Finalisez les invites de point de contact avant la génération par prospect.** Consultez les instructions partagées avant de générer des brouillons. Pour affiner les brouillons existants pour plusieurs prospects, utilisez **[!UICONTROL Réécrire]**.
+* **Utilisez le raisonnement comme contrôle de qualité.** Si le mauvais signal est mis en évidence ou si un signal approprié est manquant, modifiez l’e-mail ou réécrivez les brouillons sélectionnés avec des instructions plus claires.
 * **Faire correspondre l&#39;outil d&#39;édition à la modification.** Utiliser des modifications directes du libellé et du ton. Utilisez **[!UICONTROL Générer avec l’IA]** pour restructurer ou recadrer.
 * **Approuver uniquement ce que vous avez révisé.** Développez les points de contact, lisez le contenu et affinez-les si nécessaire avant l’inscription.
+* **Commencer avec les brouillons marqués.** Select **[!UICONTROL Signalé pour révision]** et utiliser chaque **[!UICONTROL correctif suggéré]** pour résoudre les problèmes. Ne passez pas la révision uniquement après avoir lu les brouillons et décidé qu’ils peuvent être envoyés tels quels.
 
 >[!MORELIKETHIS]
 >

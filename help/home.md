@@ -21,10 +21,10 @@ level_v2:
 topic_v2:
   - id: bbbea26f-9621-49eb-9ab8-e06fb3bbce8c
     internal-label: Artificial intelligence
-source-git-commit: f8c7c9fa4c2f55360bf4521a3dc6b901af985ac0
+source-git-commit: d869dc2cd17714a4ce23c39c625cb70dbbe00036
 workflow-type: tm+mt
-source-wordcount: '555'
-ht-degree: 17%
+source-wordcount: '577'
+ht-degree: 16%
 ---
 
 # [!DNL Adobe Marketo Qualifier]
@@ -47,6 +47,10 @@ L&#39;application fait partie de la famille de produits [!DNL Marketo], avec [!D
 >[!VIDEO](https://video.tv.adobe.com/v/3505351?captions=fre_fr)
 
 ## Utiliser la page d’accueil
+
+Pour ouvrir votre point de départ quotidien, sélectionnez **[!UICONTROL Accueil]** dans le volet de navigation de gauche.
+
+![Page d’accueil avec conversation sur l’IA, tâches à venir et recommandations d’agent](assets/home-default.png){width="800" zoomable="yes"}
 
 La page d’accueil constitue un point de départ pour votre travail quotidien. Les conseils et les invites de démarrage pour la première fois vous aident à ouvrir le **[!UICONTROL chat IA]** et à poser une question. Les liens rapides vous permettent d’accéder directement à **[!UICONTROL des prospects]**, **[!UICONTROL des workflows sortants]** et **[!UICONTROL des tâches]**.
 

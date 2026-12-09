@@ -9,12 +9,19 @@ product_v2:
 role_v2:
   - id: b69b2659-1057-424e-8fc5-ed9e016dc554
     internal-label: User
-source-git-commit: f8c7c9fa4c2f55360bf4521a3dc6b901af985ac0
+source-git-commit: 1b13b182b776816186d45362d06076d94d69eb68
 workflow-type: tm+mt
-source-wordcount: '1069'
-ht-degree: 9%
+source-wordcount: '1185'
+ht-degree: 8%
 ---
 # Notes de mise à jour d’[!DNL Adobe Marketo Qualifier]
+
+## Version à venir
+
+La date de publication de ces mises à jour reste à déterminer.
+
+* Examinez les brouillons sur la page Examiner les points de contact . Déterminez quels prospects ont passé tous les contrôles, ont été marqués pour examen ou n’ont pas pu être générés et comparez les scores lors de cinq contrôles qualité. Utilisez des commentaires spécifiques pour corriger les brouillons, ignorer la révision lorsqu’un brouillon convient tel qu’il a été rédigé ou réécrire les brouillons pour les prospects sélectionnés. [En savoir plus](outbound-workflows.md#review-and-refine-generated-emails).
+* Les onglets Aperçu des workflows sortants et Performances sortantes s&#39;ouvrent en fonction de vos propres résultats et affichent les mêmes prospects actifs et les mêmes numéros de réunion réservés pour le même filtre et la même période. Effacez le filtre pour afficher l’ensemble de l’organisation. Triez le tableau Campagnes dans Performances sortantes par n’importe quelle colonne. [En savoir plus](performance.md#overview-tab).
 
 ## Version de novembre 2026
 

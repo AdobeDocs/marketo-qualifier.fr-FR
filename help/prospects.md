@@ -26,7 +26,7 @@ level_v2:
 topic_v2:
   - id: fd2e3797-f2ea-4b36-a9af-52acf5e90513
     internal-label: Customer profiles
-source-git-commit: 2185b47c53a2382dc2e6baa8bf62bb3118c4410a
+source-git-commit: d869dc2cd17714a4ce23c39c625cb70dbbe00036
 workflow-type: tm+mt
 source-wordcount: '1339'
 ht-degree: 0%
@@ -36,9 +36,9 @@ ht-degree: 0%
 
 Pour afficher les prospects et les contacts auxquels vous pouvez accéder, sélectionnez **[!UICONTROL Prospects]** dans le volet de navigation de gauche. Utilisez la liste pour consulter le statut de chaque prospect et sa dernière activité.
 
-Les champs CRM liés à des enregistrements tels que Propriétaire, Créé par, Campagne ou Compte parent affichent le nom de l&#39;enregistrement lié.
+![Page de destination des prospects avec l’onglet Prospects, les filtres et le tableau des prospects](assets/prospects-default.png){width="800" zoomable="yes"}
 
-![Tableau des prospects affichant le statut du prospect et la dernière activité pour la gestion des prospects](./assets/prospects.png){width="800" zoomable="yes"}
+Les champs CRM liés à des enregistrements tels que Propriétaire, Créé par, Campagne ou Compte parent affichent le nom de l&#39;enregistrement lié.
 
 * **[!UICONTROL Leads]** les leads qui vous sont affectés dans le CRM connecté, y compris les détails du contact lié de chaque lead le cas échéant.
 * **[!UICONTROL Contacts]** Contacts qui vous sont affectés dans le CRM connecté, y compris leur compte associé. Les coordonnées comprennent également le nom du propriétaire. Ces détails sont disponibles pour Salesforce et Microsoft Dynamics 365.
@@ -121,7 +121,7 @@ Examinez et hiérarchisez les prospects envoyés depuis [!DNL Marketo Engage], y
 
 Pour filtrer les prospects par points forts marketing :
 
-1. Sélectionnez **[!UICONTROL Filtrer]**.
+1. Select **[!UICONTROL Filtre]**.
 1. Ajoutez un filtre Points forts marketing et définissez le type d’activité, la campagne ou d’autres attributs pour vous concentrer sur l’engagement qui compte.
 
 Chaque prospect affiche sa dernière activité [!DNL Marketo] ainsi que son historique récent. L’activité peut afficher le mode d’arrivée d’un prospect, par exemple **[!UICONTROL Ajouté depuis une campagne par lots]**.
