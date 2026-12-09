@@ -4,15 +4,19 @@ description: Découvrez comment utiliser l’audience intelligente (Beta) pour c
 feature: Agentic AI, Sales Insights, Account Journeys
 role: User
 badgeBeta: label="Beta" type="Informative"
-source-git-commit: f8c7c9fa4c2f55360bf4521a3dc6b901af985ac0
+source-git-commit: d869dc2cd17714a4ce23c39c625cb70dbbe00036
 workflow-type: tm+mt
-source-wordcount: '1351'
+source-wordcount: '1374'
 ht-degree: 1%
 ---
 
 # Audience intelligente (Beta)
 
 L’audience intelligente (Beta) vous aide à trouver les comptes et les personnes à utiliser ensuite dans [!DNL Adobe Marketo Qualifier]. Décrivez votre audience en langage simple, affinez la liste des comptes avec les données CRM et les signaux de croissance, recherchez les prospects pertinents et ajoutez les prospects sélectionnés à un workflow sortant.
+
+Pour ouvrir la page de destination, sélectionnez **[!UICONTROL Audience intelligente]** dans le volet de navigation de gauche.
+
+![Page de destination d’audience intelligente avec un exemple d’audience et des invites de démarrage](assets/smart-audience-default.png){width="800" zoomable="yes"}
 
 Utilisez la vue Liste avec sa grille, ses filtres et ses boutons, ou utilisez le graphique pour décrire ce que vous souhaitez. Les deux fonctionnent sur la même liste : les modifications de l’une apparaissent dans l’autre. Si une modification n’apparaît pas immédiatement, sélectionnez **[!UICONTROL Actualiser]**.
 

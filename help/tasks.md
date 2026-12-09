@@ -19,19 +19,19 @@ level_v2:
 topic_v2:
   - id: b5520579-b31f-4df7-9281-f0d9f91e2edc
     internal-label: Customer engagement
-source-git-commit: f8c7c9fa4c2f55360bf4521a3dc6b901af985ac0
+source-git-commit: d869dc2cd17714a4ce23c39c625cb70dbbe00036
 workflow-type: tm+mt
-source-wordcount: '1225'
+source-wordcount: '1236'
 ht-degree: 0%
 ---
 
 # Tâches
 
-Utilisez **[!UICONTROL Tâches]** pour terminer les actions générées par les workflows sortants. Sélectionnez une tâche, effectuez une action, marquez la tâche comme terminée et passez à la tâche suivante sans quitter la page.
+Utilisez **[!UICONTROL Tâches]** pour terminer les actions générées par les workflows sortants. Select une tâche, effectuez une action, marquez la tâche comme terminée et passez à la tâche suivante sans quitter la page.
 
 Dans le volet de navigation de gauche, accédez à **[!UICONTROL Activités]** > **[!UICONTROL Tâches]**.
 
-![Panneau de tâches](assets/tasks.png)
+![Page de destination des tâches avec la file d&#39;attente des tâches manuelles et la tâche de révision d&#39;e-mail sélectionnée](assets/tasks-default.png){width="800" zoomable="yes"}
 
 ## Vues des tâches
 

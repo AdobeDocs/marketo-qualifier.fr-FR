@@ -18,15 +18,17 @@ level_v2:
 topic_v2:
   - id: beb7a3c1-66ab-4786-b879-7621375b3c40
     internal-label: Email marketing
-source-git-commit: fcdc5d36cbb1500cf984e1439291aa8dbf17b72b
+source-git-commit: 9c0db01be086cb6f48022f8b689db8bf2fc1cb41
 workflow-type: tm+mt
-source-wordcount: '330'
+source-wordcount: '342'
 ht-degree: 0%
 ---
 
 # Boîte d’envoi d’e-mail
 
-Utilisez **[!UICONTROL boîte d’envoi d’e-mail]** pour consulter les e-mails envoyés par les workflows sortants et les réponses. Vous pouvez confirmer l’envoi, lire les réponses dans leur contexte et ouvrir le workflow sortant qui a envoyé un message.
+Utilisez la **[!UICONTROL Boîte d’envoi d’e-mail]** pour consulter les e-mails envoyés par les workflows sortants et les réponses. Vous pouvez confirmer l’envoi, lire les réponses dans leur contexte et ouvrir le workflow sortant qui a envoyé un message.
+
+Pour ouvrir la boîte d’envoi, sélectionnez **[!UICONTROL Activités]** > **[!UICONTROL Boîte d’envoi d’e-mail]** dans le volet de navigation de gauche.
 
 La page comporte deux panneaux : une liste d’e-mails à gauche et une vue de lecture à droite. Faites glisser le séparateur entre eux pour redimensionner la liste.
 
@@ -36,7 +38,7 @@ La liste **[!UICONTROL Tous les e-mails]** contient une ligne pour chaque e-mail
 
 Lorsque vous ouvrez la page, Adobe Marketo Qualifier sélectionne automatiquement le premier e-mail afin que son contenu s’affiche à droite.
 
-Si vous n’avez envoyé aucun e-mail, la liste affiche _Votre boîte d’envoi est vide_. Une fois que vous avez envoyé ou planifié un e-mail par le biais d’un workflow sortant, il apparaît ici.
+Si vous n&#39;avez envoyé aucun e-mail, la liste affiche _Votre boîte d&#39;envoi est vide_. Une fois que vous avez envoyé ou planifié un e-mail par le biais d’un workflow sortant, il apparaît ici.
 
 ## Lire un email et ses réponses
 
@@ -44,9 +46,9 @@ Pour ouvrir un e-mail à droite, sélectionnez-le dans la liste. La vue lecture 
 
 * **Destinataire** : le nom, la fonction et le compte du destinataire, le cas échéant.
 * **Objet et workflow sortant** : l’objet, le nom du [workflow sortant](outbound-workflows.md) qui a envoyé l’e-mail et le statut du workflow sortant. Pour ouvrir le workflow sortant, sélectionnez son nom.
-* **Conversation** : l&#39;e-mail envoyé et toutes les réponses dans un thread. Chaque entrée identifie si le message a été envoyé ou reçu et inclut un horodatage.
+* **Conversation** : l’e-mail envoyé et les réponses éventuelles dans un thread. Chaque entrée identifie si le message a été envoyé ou reçu et inclut un horodatage.
 
-Les e-mails s’affichent tels qu’ils ont été envoyés, y compris le contenu personnalisé. Si le corps d’un message n’est pas disponible, Marketo Qualifier affiche une note courte _Contenu d’e-mail non disponible_ à sa place.
+Les e-mails s’affichent tels qu’ils ont été envoyés, y compris le contenu personnalisé. Si le corps d’un message n’est pas disponible, Marketo Qualifier affiche une courte note de _Contenu d’e-mail non disponible_ à sa place.
 
 >[!NOTE]
 >
@@ -54,6 +56,6 @@ Les e-mails s’affichent tels qu’ils ont été envoyés, y compris le contenu
 
 >[!MORELIKETHIS]
 >
->* [Workflows sortants](outbound-workflows.md)
->* [Performance sortante](performance.md)
+>* [Workflows Sortants](outbound-workflows.md)
+>* [Performances sortantes](performance.md)
 >* [Tâches](tasks.md)

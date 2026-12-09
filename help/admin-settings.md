@@ -26,15 +26,19 @@ level_v2:
 topic_v2:
   - id: eddd9b14-83bd-4ff4-9072-54a4a484abb7
     internal-label: Administration
-source-git-commit: 2185b47c53a2382dc2e6baa8bf62bb3118c4410a
+source-git-commit: d869dc2cd17714a4ce23c39c625cb70dbbe00036
 workflow-type: tm+mt
-source-wordcount: '1540'
+source-wordcount: '1565'
 ht-degree: 0%
 ---
 
 # Paramètres d’administration
 
 Utilisez les **[!UICONTROL paramètres d’administration]** pour configurer les intégrations CRM, gérer le Centre de connaissances et configurer le processus d’opt-out aux e-mails.
+
+Pour ouvrir la page d’administration, sélectionnez **[!UICONTROL Administration]** > **[!UICONTROL Paramètres d’administration]** dans le volet de navigation de gauche.
+
+![Page de destination des paramètres d’administration affichant le CRM Salesforce connecté et le mappage des champs](assets/admin-settings-default.png){width="800" zoomable="yes"}
 
 [!DNL Adobe Marketo Qualifier] Il se connecte à Salesforce ou Microsoft Dynamics 365. La connexion donne au Account Qualification Agent (AQA) une vue cohérente des prospects, comptes, contacts, activités et propriétaires. Marketo Qualifier peut également écrire des activités de sensibilisation et un statut d’opt-out dans le CRM et synchroniser les activités de sensibilisation avec Marketo.
 
