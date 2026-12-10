@@ -1,6 +1,6 @@
 ---
 title: Créer et gérer des workflows sortants
-description: Découvrez comment créer, partager, réviser et gérer des workflows sortants générés par l’IA dans [!DNL Adobe Marketo Qualifier] pour exécuter des cadences de sensibilisation axées sur des objectifs.
+description: Découvrez comment créer des workflows sortants, écrire et prévisualiser des e-mails de point de contact personnalisés et passer en revue la sensibilisation dans [!DNL Adobe Marketo Qualifier].
 feature: Agentic AI, Sales Insights, Account Journeys
 role: User
 TQID: 'https://experienceleague.adobe.com/n3FbuiM2zF9QSqaKx1bhBSdbsf-w7vEsEGjCQTBo3g4'
@@ -21,15 +21,15 @@ topic_v2:
     internal-label: Artificial intelligence
   - id: beb7a3c1-66ab-4786-b879-7621375b3c40
     internal-label: Email marketing
-source-git-commit: d869dc2cd17714a4ce23c39c625cb70dbbe00036
+source-git-commit: 92d32a16dfd0db17d152b5c50deea23c08e0c55f
 workflow-type: tm+mt
-source-wordcount: '4244'
+source-wordcount: '5279'
 ht-degree: 0%
 ---
 
 # Workflows sortants
 
-Un workflow sortant est une cadence de diffusion pilotée par les objectifs. Vous définissez l’objectif et les critères de ciblage. L’IA propose ensuite une cadence multipoint et écrit du contenu d’e-mail personnalisé pour chaque prospect. Avant d’activer le rythme, passez en revue et approuvez chaque e-mail.
+Un workflow sortant est une cadence de diffusion pilotée par les objectifs. Vous définissez l’objectif et les critères de ciblage. L’IA propose ensuite une cadence multipoint. Rédigez le contenu de l’e-mail vous-même, utilisez des sections écrites par l’IA ou combinez les deux. Avant d’activer le rythme, passez en revue et approuvez chaque e-mail.
 
 Pour parcourir vos workflows, sélectionnez **[!UICONTROL Workflows sortants]** dans le volet de navigation de gauche.
 
@@ -40,7 +40,7 @@ Un workflow sortant connecte quatre éléments :
 * **Objectif** : résultat que vous attendez de la sensibilisation, tel que la réservation d’un appel de découverte ou l’augmentation de l’enregistrement à l’événement.
 * **Filtres de ciblage** : conditions qui déterminent les prospects éligibles.
 * **Cadence des points de contact** : séquence ordonnée d’étapes d’e-mail, d’appel téléphonique et LinkedInMail.
-* **Contenu d’e-mail personnalisé** : contenu généré par l’IA en fonction du profil du prospect, du contexte du compte, de l’historique d’engagement et des actualités récentes.
+* **Contenu d’e-mail personnalisé** : copie fixe, jetons de personnalisation, questions sur les données et sections écrites par l’IA qui sont résolus pour chaque prospect.
 
 L’IA utilise l’objectif pour suggérer des filtres de ciblage, concevoir la cadence, créer des brouillons d’invites de point de contact et personnaliser chaque e-mail généré.
 
@@ -51,7 +51,11 @@ L’IA utilise l’objectif pour suggérer des filtres de ciblage, concevoir la 
 | **Workflow Sortant** | Activité sortante réutilisable définie par un objectif, des filtres de ciblage, une cadence et des paramètres. |
 | **Objectif** | Ce que la sensibilisation devrait accomplir. |
 | **Point De Contact** | Une étape de la cadence (e-mail, appel téléphonique ou LinkedInMail), planifiée par rapport à l’inscription. |
-| **Invite de point de contact** | Instructions que l’IA suit lors de la génération de l’objet et du corps d’un e-mail pour un prospect, notamment le ton, la longueur, le focus et le call to action. |
+| **Contenu du point de contact** | L’objet et le corps que vous configurez pour une étape d’e-mail, y compris le texte fixe, les jetons de personnalisation, les questions sur les données et les instructions d’IA. |
+| **Jeton Personalization** | Espace réservé pour un champ de gestion de la relation client ou de Marketo, avec un texte par défaut facultatif lorsque le prospect n’a aucune valeur. |
+| **Question sur les données** | Question dont la réponse est extraite des données Marketo du prospect et insérée dans l’e-mail. |
+| **Instruction d’IA** | Les instructions pour une section spécifique que l’IA écrit pour chaque prospect, tandis que le texte en dehors de l’instruction reste tel qu’écrit. |
+| **Aperçu** | Exemple d’e-mail généré pour un prospect sélectionné afin que vous puissiez vérifier le point de contact avant d’ajouter des prospects. L’aperçu n’envoie pas d’e-mail et n’inscrit pas le prospect. |
 | **Cadence** | La séquence complète des points de contact : combien, dans quel ordre et à quels jours. |
 | **Filtre de ciblage** | Une condition qui limite le workflow sortant à un sous-ensemble de prospects. |
 | **Brouillon** | Un e-mail généré qui n’est pas encore approuvé. Chaque brouillon indique s’il a passé toutes les vérifications de qualité ou s’il nécessite des modifications. |
@@ -121,21 +125,125 @@ Si un autre représentant contacte déjà le prospect, [!DNL Marketo Qualifier] 
 
 ### Configurer les points de contact {#step-3-generate-and-review-touchpoints}
 
-Une fois le ciblage configuré, l’IA analyse l’objectif et les critères de ciblage, définit la cadence et écrit une invite pour chaque point de contact. Le rythme peut inclure des étapes d’e-mail, d’appel téléphonique et LinkedInMail.
+Une fois le ciblage configuré, l’IA analyse l’objectif et les critères de ciblage, définit la cadence et suggère du contenu pour chaque point de contact. Le rythme peut inclure des étapes d’e-mail, d’appel téléphonique et LinkedInMail.
 
-Les points de contact utilisent une disposition de séquence qui facilite l’analyse de l’ordre des étapes.
+Pour configurer un e-mail lors de la création d’un workflow, ouvrez **[!UICONTROL Points de contact]**, sélectionnez son étape dans la séquence, puis sélectionnez **[!UICONTROL Modifier]**. Pour modifier un workflow existant, ouvrez **[!UICONTROL Configurations]** > **[!UICONTROL Objectifs et points de contact]** et sélectionnez l’étape Envoyer un e-mail.
 
-![Points de contact](assets/create-workflow-touchpoints.png){width="800" zoomable="yes"}
+![Éditeur de points de contact avec un objet, une copie fixe, un jeton CRM avec texte par défaut, une instruction d’IA et un lien de réservation](assets/touchpoint-editor-content.png){width="800" zoomable="yes"}
 
-Pour lire son invite, développez un point de contact d’e-mail. L’invite guide l’IA lorsqu’elle écrit l’e-mail de chaque prospect, y compris le ton, la longueur, le focus et le CTA.
+L&#39;éditeur vous permet de contrôler quelles parties restent fixes et quelles parties changent pour chaque prospect :
 
-Pour insérer un champ dans l’objet ou le corps de l’e-mail, sélectionnez **[!UICONTROL Personnaliser]** dans l’éditeur d’e-mail. Les jetons CRM et Marketo renseignent les valeurs de prospect, avec un texte de remplacement facultatif pour les valeurs manquantes.
+| Contenu | Que se passe-t-il pour chaque prospect ? |
+| --- | --- |
+| Texte fixe | Votre libellé reste tel quel. |
+| Jeton Personalization | La valeur du champ CRM ou Marketo sélectionné remplace le jeton ou son texte par défaut est utilisé lorsque la valeur est manquante. |
+| Question sur les données | La réponse provenant des données Marketo du prospect est insérée dans l’e-mail. |
+| Instruction d’IA | AI écrit la section marquée à l’aide de vos instructions et du contexte du prospect disponible. |
+| Lien de la réservation | Le lien de réservation que vous avez configuré est inséré avec le texte affiché de votre choix. |
 
-Pour les prospects, les jetons de contact et de compte utilisent les enregistrements liés du prospect. Par exemple, utilisez un jeton de titre de fonction de contact pour personnaliser l’e-mail d’un prospect avec le rôle du contact lié. Le sélecteur de jeton identifie l’objet source afin que vous puissiez distinguer les champs de prospect, de contact et de compte portant le même nom.
+Un e-mail sans instructions d’IA est un e-mail statique : son corps conserve votre formulation, avec des espaces réservés de personnalisation remplis. Il n’existe pas de paramètre d’e-mail statique distinct. Un objet vierge est géré séparément : l’IA crée une ligne d’objet pour chaque prospect, même lorsque vous avez écrit le corps vous-même.
 
-Les jetons CRM pour les champs liés à un autre enregistrement insèrent le nom de cet enregistrement, tel que le nom de la campagne, plutôt que son identifiant.
+Pour afficher une explication interactive de l&#39;éditeur sans modifier votre contenu, développez **[!UICONTROL Voir comment il fonctionne]**.
 
-Pour insérer votre lien de réservation, sélectionnez **[!UICONTROL Réservation de réunion]** et saisissez le texte du lien. Laissez le texte vide pour afficher **[!UICONTROL Réservez une réunion]**. Voir [Réservation de réunion](#meeting-booking).
+#### Écrire le sujet et le corps
+
+1. Pour utiliser votre propre objet, saisissez-le dans **[!UICONTROL Objet]**.
+
+   Vous pouvez inclure des jetons de personnalisation dans l’objet. Laissez l’objet vide si vous souhaitez que l’IA l’écrive pour chaque prospect.
+
+1. Saisissez le corps de texte que vous souhaitez conserver inchangé.
+1. Utilisez la barre d’outils de mise en forme pour mettre en évidence, répertorier, aligner ou associer des liens.
+1. Ajoutez des jetons de personnalisation, des questions sur les données ou des sections écrites par l’IA où le contenu doit varier.
+
+La signature e-mail configurée dans [Paramètres du profil](profile-settings.md#email-settings) est ajoutée automatiquement. Évitez de saisir la même signature dans chaque point de contact.
+
+#### Insertion de jetons de personnalisation et de texte de remplacement
+
+Utilisez des jetons pour les valeurs qui existent déjà dans CRM ou Marketo, plutôt que de demander à l’IA d’inventer un nom, un titre ou une société.
+
+1. Placez le curseur à l’endroit où la valeur doit apparaître dans l’objet ou dans le corps.
+1. Select **[!UICONTROL Personnaliser]**, puis choisir **[!UICONTROL CRM]** ou **[!UICONTROL Marketo]**.
+1. Recherchez ou parcourez les champs disponibles et sélectionnez un jeton.
+
+   Les champs CRM sont regroupés par objet source, y compris **[!UICONTROL Lead]**, **[!UICONTROL Contact]** et **[!UICONTROL Compte]**. Vérifiez la source lorsque plusieurs objets ont des champs portant le même nom.
+
+1. Pour gérer une valeur de champ manquante, saisissez le texte de remplacement dans **[!UICONTROL Valeur par défaut]** et sélectionnez **[!UICONTROL Ajouter une valeur par défaut]**.
+
+   Par exemple, utilisez `there` comme valeur par défaut pour un jeton de prénom afin que la salutation indique `Hello there,` lorsque le nom est manquant.
+
+   ![Éditeur de valeurs par défaut pour un jeton de prénom CRM avec comme texte de remplacement](assets/touchpoint-token-fallback.png){width="800" zoomable="yes"}
+
+1. Pour modifier la version de secours ultérieurement, sélectionnez le jeton inséré, modifiez la **[!UICONTROL valeur par défaut]**, puis sélectionnez **[!UICONTROL Mettre à jour]**.
+
+Vous pouvez également saisir `/` dans l’objet ou le corps pour ouvrir l’insertion du jeton.
+
+Pour les prospects, les jetons de contact et de compte utilisent les enregistrements liés du prospect. Par exemple, utilisez un jeton de titre de fonction de contact pour personnaliser l’e-mail d’un prospect avec le rôle du contact lié. Les jetons CRM pour les champs liés à un autre enregistrement insèrent le nom de cet enregistrement, tel que le nom de la campagne, plutôt que son identifiant.
+
+#### Insérer une question de données
+
+Utilisez une question de données lorsque vous avez besoin d’une réponse sur l’activité Marketo du prospect plutôt que d’un seul champ stocké. Par exemple, demandez des informations sur l’engagement significatif le plus récent du prospect ou sur le dernier événement auquel il a participé.
+
+1. Placez le curseur à l&#39;endroit où la réponse doit apparaître et sélectionnez **[!UICONTROL Personnaliser]** > **[!UICONTROL Marketo]**.
+
+   ![Menu de personnalisation Marketo avec les questions sur les données suggérées et l&#39;option Écrire votre propre question](assets/touchpoint-marketo-questions.png){width="800" zoomable="yes"}
+
+1. Select une question suggérée, telle que **[!UICONTROL Engagement récent]**, ou sélectionnez **[!UICONTROL Écrivez votre propre question]** et saisissez la question dans l&#39;espace réservé inséré.
+1. Prévisualisez le point de contact pour les prospects avec et sans activité pertinente avant d’utiliser la réponse dans la portée.
+
+Conservez la copie environnante appropriée à la réponse. Une question insère une réponse à sa position ; utilisez plutôt une instruction d’IA lorsque vous souhaitez que l’IA écrive une phrase ou un paragraphe complet.
+
+#### Ajouter des sections écrites par l’IA
+
+Utilisez les instructions de l’IA uniquement pour les parties qui doivent être écrites pour chaque prospect. Gardez le libellé approuvé en dehors de l&#39;instruction.
+
+1. Pour ajouter une nouvelle instruction, placez le curseur dans le corps et sélectionnez **[!UICONTROL Écrire avec AI]**.
+1. Saisissez ce que l’IA doit écrire dans la section mise en surbrillance.
+
+   Par exemple, saisissez `Write one brief sentence about lead qualification for a software marketing leader. Use no claims about recent activity.`
+
+1. Pour transformer du texte existant en instruction, sélectionnez ce texte et sélectionnez **[!UICONTROL Écrire avec l&#39;IA]**.
+1. Prévisualisez l’e-mail pour vérifier la section écrite par l’IA et la copie fixe qui l’entoure.
+
+L’éditeur affiche un nombre de jetons de personnalisation et d’instructions d’IA sous le corps. Utilisez la mise en surbrillance et les nombres pour vérifier que le texte que vous avez l’intention d’envoyer textuellement n’a pas été marqué comme une instruction d’IA.
+
+Pour ajuster le guide d’écriture partagé, sélectionnez **[!UICONTROL Personnaliser le style d’écriture]** au-dessus de la séquence, puis ouvrez **[!UICONTROL Instructions relatives aux e-mails]** dans les paramètres du profil. Voir [Contexte de rédaction des e-mails](profile-settings.md#email-drafting-context).
+
+#### Insérer votre lien de réservation
+
+Configurez votre lien de réservation dans [Paramètres de profil](profile-settings.md#calendar-configuration) avant de l&#39;utiliser pour la sensibilisation.
+
+1. Placez le curseur à l&#39;endroit où vous souhaitez placer le lien et sélectionnez **[!UICONTROL Insérer un lien de réservation]**.
+1. Dans **[!UICONTROL Afficher comme]**, saisissez le texte que le destinataire doit voir.
+
+   Par exemple, saisissez `Explore lead qualification together` ou laissez-le vide pour utiliser **[!UICONTROL Réserver une réunion]**.
+
+1. Select **[!UICONTROL Ajouter un libellé]**.
+
+Pour modifier le texte ultérieurement, sélectionnez l’espace réservé lien de réservation et mettez à jour son libellé. Voir [Réservation de réunion](#meeting-booking) pour le comportement et le suivi de la réservation.
+
+#### Prévisualiser un e-mail pour un prospect
+
+Prévisualisez chaque point de contact d’e-mail avant d’ajouter des prospects. L’aperçu génère un exemple uniquement ; il n’envoie pas d’e-mail et n’inscrit pas le prospect sélectionné.
+
+1. À l’étape Envoyer un courrier électronique, passez de **[!UICONTROL Modifier]** à **[!UICONTROL Aperçu]**.
+1. En regard de **[!UICONTROL À]**, sélectionnez **[!UICONTROL Choisir la source du prospect]**.
+1. Choisissez **[!UICONTROL Leads]**, **[!UICONTROL Contacts]**, **[!UICONTROL Liste de personnes]** ou **[!UICONTROL Points forts marketing]**, puis sélectionnez un prospect.
+1. Attendez la fin de l’aperçu, puis examinez l’objet et le corps résolus.
+
+   Vérifiez la formulation fixe, les valeurs de jeton, le texte de remplacement, les réponses de données et les sections écrites par l’IA. Vérifiez également qu&#39;un lien de réservation configuré et votre signature s&#39;affichent comme prévu.
+
+   ![Aperçu du point de contact terminé pour un prospect fictif, avec salutation de secours et phrase écrite par l’IA](assets/touchpoint-preview-result.png){width="800" zoomable="yes"}
+
+1. Pour affiner le résultat, revenez à **[!UICONTROL Modifier]**, modifiez le contenu et passez à nouveau à **[!UICONTROL Aperçu]**.
+1. Répétez l’opération avec quelques prospects, y compris les prospects dont les valeurs de champ sont manquantes.
+
+>[!NOTE]
+>
+>Un aperçu n’est pas l’e-mail final enregistré pour la sensibilisation. Les e-mails finaux sont générés lorsque vous ajoutez des prospects et que les données ou le contexte du prospect mis à jour peuvent modifier le contenu. La prévisualisation ne remplace pas la [révision et approbation des e-mails finaux](#review-and-refine-generated-emails).
+
+#### Définir le délai du point de contact
+
+Sous **[!UICONTROL Envoyer]**, sélectionnez **[!UICONTROL Maintenant]** pour ne pas attendre. Pour ajouter un délai, sélectionnez **[!UICONTROL Après]**, saisissez un montant et choisissez **[!UICONTROL Jours]**, **[!UICONTROL Heures]** ou **[!UICONTROL Minutes]**. Le délai est relatif à l’inscription pour le premier point de contact ou à l’achèvement du point de contact précédent pour les étapes suivantes. La fenêtre d’envoi du workflow contrôle toujours quand les e-mails peuvent être envoyés.
 
 #### Régénérer la cadence
 
@@ -145,17 +253,15 @@ Si la cadence ne vous convient pas, sélectionnez **[!UICONTROL Régénérer]** 
 * `Lead with an executive briefing offer in the first email`
 * `Add a nurture touch focused on a relevant case study`
 
-L’IA réécrit la cadence complète en fonction de vos instructions. Pour ajuster un point de contact d’e-mail, modifiez son invite au lieu de générer à nouveau la cadence entière.
-
-Définissez un délai du point de contact en jours, heures et minutes. Définissez les jours, heures et minutes sur `0` pour envoyer le point de contact sans attente après l’inscription ou l’achèvement du point de contact précédent. Utilisez un délai plus long pour espacer les points de contact ultérieurs au cours de la cadence.
+L’IA réécrit la cadence complète en fonction de vos instructions. Pour ajuster un point de contact d’e-mail, modifiez son contenu au lieu de régénérer la cadence entière.
 
 #### Utiliser le Centre de connaissances dans les invites
 
-Si votre organisation a créé un playbook [Centre de connaissances](admin-settings.md#knowledge-center), reportez-vous à celui-ci dans l’invite. Nommez le document et décrivez le contexte à utiliser. Par exemple, saisissez `Use the ABC positioning guide from the Knowledge Center and focus on the security value proposition`.
+Si votre organisation a créé un playbook de [centre de connaissances](admin-settings.md#knowledge-center), reportez-vous à celui-ci dans une instruction d’IA. Nommez le document et décrivez le contexte à utiliser. Par exemple, saisissez `Use the ABC positioning guide from the Knowledge Center and focus on the security value proposition`.
 
-Lorsque la cadence et les invites sont prêtes, passez aux paramètres.
+Lorsque la cadence et le contenu sont prêts, passez aux paramètres .
 
-Affinez les invites de point de contact avant de générer les e-mails de prospect. L’IA utilise ces invites pour chaque prospect sélectionné.
+Affinez et prévisualisez le contenu du point de contact avant de générer les e-mails de prospects. Le même modèle est utilisé pour chaque prospect sélectionné.
 
 ### Configurer les paramètres du workflow sortant {#step-4-configure-outbound-workflow-settings}
 
@@ -188,7 +294,7 @@ Vous pouvez également ajouter des prospects à un workflow sortant existant à 
    Les lignes comprennent généralement le nom, le compte, l’adresse e-mail, la fonction, le statut d’engagement et le statut du prospect.
 
 1. Ajustez les filtres ici si vous devez développer ou réduire la liste.
-1. Sélectionnez des prospects à l’aide des cases à cocher.
+1. Prospects Select utilisant les cases à cocher.
 
    Utilisez la case à cocher Tout sélectionner pour sélectionner les prospects en bloc. Pour sélectionner une plage, sélectionnez un prospect, puis maintenez la touche Maj enfoncée et sélectionnez un autre prospect pour inclure les prospects éligibles entre eux dans l&#39;ordre actuel de la liste.
 
@@ -200,7 +306,7 @@ L’IA génère un e-mail personnalisé pour chaque prospect et point de contact
 
 La page **[!UICONTROL Vérifier les points de contact]** affiche la progression à mesure que les brouillons sont écrits, vérifiés et notés. Le **[!UICONTROL Résumé de génération]** indique le nombre de brouillons de prospects prêts alors que les autres sont en cours de rédaction. Le graphique se remplit au fur et à mesure que les vérifications se terminent et la page est automatiquement mise à jour sans actualisation. Pour continuer à travailler pendant la génération, sélectionnez **[!UICONTROL Notifier lorsque vous êtes prêt]**.
 
-Pour chaque prospect, l’IA associe l’invite de point de contact aux données de personne et de compte, à l’historique d’engagement et aux actualités récentes afin de produire une ligne d’objet et un corps.
+Pour chaque prospect, Marketo Qualifier résout les questions relatives aux jetons et aux données de personnalisation du point de contact et génère toutes les sections écrites par l’IA. Les instructions de l’IA peuvent utiliser les données de compte et de personne, l’historique d’engagement et les actualités récentes. Le texte fixe en dehors de ces instructions reste tel qu’écrit.
 
 Les e-mails générés utilisent toutes les données supplémentaires enregistrées sur un prospect, y compris les [champs personnalisés importés avec le prospect](prospects.md#build-your-prospect-list). Les brouillons sont donc plus pertinents. Il n’existe pas de liste fixe de champs pris en charge et les champs nouveaux ou personnalisés fonctionnent sans configuration supplémentaire. L’IA utilise ces données lorsqu’elles sont pertinentes ; si un prospect ne dispose pas de données supplémentaires, la génération d’e-mails fonctionne comme auparavant.
 
@@ -305,7 +411,7 @@ Pour un prospect marqué, corrigez les brouillons avant approbation ou utilisez 
 
    Utilisez des cases à cocher individuelles ou la case à cocher Tout sélectionner. Vérifiez le nombre de prospects sélectionnés, désélectionnez ceux que vous n’êtes pas prêt à approuver ou effacez la sélection et recommencez.
 
-1. Sélectionnez **[!UICONTROL Approuver et inscrire des prospects]** dans le coin inférieur droit.
+1. Select **[!UICONTROL Approuvez et inscrivez les prospects]** dans le coin inférieur droit.
 
 La sélection des prospects n’approuve pas leurs e-mails et n’envoie pas de sensibilisation. Les exigences d’approbation et d’éligibilité s’appliquent aux sélections en bloc comme à chaque prospect.
 
@@ -334,13 +440,13 @@ Utilisez ces filtres pour que les workflows sortants partagés et les résultats
 Lorsqu’un prospect répond à un e-mail de workflow sortant, vous pouvez réviser, modifier et envoyer un brouillon de réponse de l’IA à partir de la vue **[!UICONTROL Prospects engagés]** du workflow sans passer aux Tâches. Pour savoir comment le brouillon utilise le contexte de conversation et quels messages nécessitent une réponse personnelle, consultez [Répondre à un prospect avec une suggestion d&#39;agent](tasks.md#reply-to-a-prospect-with-an-agent-suggestion).
 
 1. Ouvrez le workflow sortant et sélectionnez **[!UICONTROL Prospects engagés]**.
-1. Sélectionnez la balise **[!UICONTROL Réponse du brouillon de l’IA à réviser]** en regard d’un prospect.
+1. Select la réponse du brouillon **[!UICONTROL AI à réviser]** à côté d’un prospect.
 
    L’icône d’informations de la balise indique que le prospect a répondu et qu’un brouillon est prêt. Vous pouvez également trouver le brouillon sous l’e-mail auquel il répond dans les points de contact du prospect, intitulé **[!UICONTROL Répondre à cet e-mail]**.
 
 1. Lisez le message du prospect, qui s’affiche au-dessus de la réponse suggérée.
 1. Modifiez le brouillon selon vos besoins.
-1. Sélectionnez **[!UICONTROL Approuver et envoyer]** pour envoyer la réponse, ou **[!UICONTROL Rejeter la réponse]** pour la rejeter.
+1. Select **[!UICONTROL Approuver et envoyer]** pour envoyer la réponse, ou **[!UICONTROL Rejeter la réponse]** pour la rejeter.
 
    Une confirmation s’affiche après l’une des actions.
 
@@ -405,7 +511,7 @@ La [boîte d&#39;envoi d&#39;e-mails](email-outbox.md) répertorie les e-mails a
 Votre page de réservation personnelle dans [!DNL Adobe Marketo Qualifier] permet aux prospects de planifier des heures avec vous en utilisant les heures d&#39;ouverture de votre calendrier Outlook ou Google connecté. Les heures apparaissent dans le fuseau horaire du prospect.
 
 * **Liens de réservation**—Connectez votre calendrier et définissez votre disponibilité dans [Paramètres de profil](profile-settings.md#calendar-configuration). Marketo Qualifier crée votre lien de réservation et l’ajoute aux e-mails de workflow sortant. Vous n’avez pas besoin de créer, coller ou gérer une URL de planification.
-* **Placement de cadence**—Marketo Qualifier insère votre lien de réservation aux points pertinents d’une cadence. Pour le placer vous-même, sélectionnez **[!UICONTROL Réservation de réunion]** dans l’éditeur d’e-mail et saisissez le texte de votre lien, ou laissez-le vide pour afficher **[!UICONTROL Réserver une réunion]**.
+* **Placement de cadence**—Marketo Qualifier insère votre lien de réservation aux points pertinents d’une cadence. Pour le placer vous-même, sélectionnez **[!UICONTROL Insérer un lien de réservation]** dans l’éditeur de points de contact et saisissez votre propre texte dans **[!UICONTROL Afficher comme]** ou laissez-le vide pour afficher **[!UICONTROL Réserver une réunion]**. Voir [Insérer votre lien de réservation](#insert-your-booking-link).
 * **Pause de la réservation** : lorsqu’un prospect réserve une réunion, **[!UICONTROL Pause de la réservation de la réunion]** arrête les autres suivis. Voir [Étape 4 : Configurer les paramètres de workflow sortant](#step-4-configure-outbound-workflow-settings).
 
 Les prospects saisissent leurs informations dans un formulaire de réservation court et choisissent une heure disponible. Les détails du formulaire sont enregistrés dans Marketo Qualifier et envoyés à [!DNL Marketo Engage]. Après la réservation, le prospect reçoit l’e-mail de confirmation configuré dans votre profil. Vous pouvez inclure un lien de réunion Microsoft Teams dans la confirmation.
@@ -419,7 +525,8 @@ Les réunions réservées sont également enregistrées sur la personne correspo
 ## Bonnes pratiques relatives au workflow sortant
 
 * **Définir un objectif spécifique.** Le ciblage, la cadence et les e-mails dérivent tous de l’objectif . Indiquez le résultat que vous souhaitez que le workflow sortant atteigne.
-* **Finalisez les invites de point de contact avant la génération par prospect.** Consultez les instructions partagées avant de générer des brouillons. Pour affiner les brouillons existants pour plusieurs prospects, utilisez **[!UICONTROL Réécrire]**.
+* **Finalisez le contenu du point de contact avant la génération par prospect.** Vérifiez quels articles sont fixes et lesquels sont des instructions d&#39;IA avant de générer des brouillons. Pour affiner les brouillons existants pour plusieurs prospects, utilisez **[!UICONTROL Réécrire]**.
+* **Prévisualisez chaque point de contact d’e-mail avec quelques prospects.** Vérifiez les jetons, le texte de remplacement et les sections écrites par l’IA avant d’ajouter des prospects, y compris les cas où les valeurs de champ ou l’activité sont manquantes.
 * **Utilisez le raisonnement comme contrôle de qualité.** Si le mauvais signal est mis en évidence ou si un signal approprié est manquant, modifiez l’e-mail ou réécrivez les brouillons sélectionnés avec des instructions plus claires.
 * **Faire correspondre l&#39;outil d&#39;édition à la modification.** Utiliser des modifications directes du libellé et du ton. Utilisez **[!UICONTROL Générer avec l’IA]** pour restructurer ou recadrer.
 * **Approuver uniquement ce que vous avez révisé.** Développez les points de contact, lisez le contenu et affinez-les si nécessaire avant l’inscription.
