@@ -19,9 +19,9 @@ level_v2:
 topic_v2:
   - id: beb7a3c1-66ab-4786-b879-7621375b3c40
     internal-label: Email marketing
-source-git-commit: d869dc2cd17714a4ce23c39c625cb70dbbe00036
+source-git-commit: 92d32a16dfd0db17d152b5c50deea23c08e0c55f
 workflow-type: tm+mt
-source-wordcount: '459'
+source-wordcount: '475'
 ht-degree: 2%
 ---
 
@@ -35,16 +35,16 @@ Dans le volet de navigation de gauche, développez **[!UICONTROL Configuration]*
 
 Dans l’onglet **[!UICONTROL Paramètres d’e-mail]**, configurez vos connexions par e-mail.
 
-* **[!UICONTROL Connexions par e-mail]** — Select Microsoft Outlook ou Google et suivez le processus de connexion. Consultez [Connexion à Outlook](integrations.md#connect-outlook) pour connaître l&#39;accès que vous approuvez et le chemin d&#39;approbation de l&#39;administrateur, le cas échéant.
+* **[!UICONTROL Connexions par e-mail]** — Sélectionnez Microsoft Outlook ou Google et suivez le processus de connexion. Consultez [Connexion à Outlook](integrations.md#connect-outlook) pour connaître l&#39;accès que vous approuvez et le chemin d&#39;approbation de l&#39;administrateur, le cas échéant.
 * **[!UICONTROL Signature d&#39;e-mail]** — Ajoutez ou mettez à jour la signature utilisée dans les e-mails générés.
 
 ### Contexte de rédaction des emails
 
 ![Contexte d’e-mail](assets/profile-email-instructions.png)
 
-Utilisez **[!UICONTROL le contexte de rédaction des e-mails]** pour définir le ton, la structure et le style des e-mails, afin que les e-mails soient cohérents.
+Pour définir le ton, la structure et le style de l’e-mail de manière cohérente, ouvrez l’onglet **[!UICONTROL Instructions relatives aux e-mails]** dans les paramètres du profil. Vous pouvez également accéder aux paramètres de profil en sélectionnant **[!UICONTROL Personnaliser le style d’écriture]** au-dessus de la séquence de points de contact d’un workflow sortant.
 
-Écrivez votre contexte en Markdown simple dans la zone **[!UICONTROL Contexte de rédaction d’e-mail]**.
+Écrivez votre contexte en Markdown simple dans la zone **[!UICONTROL Instructions relatives aux e-mails]**.
 Utilisez-la pour définir :
 
 * Ton et voix
@@ -62,7 +62,7 @@ La connexion à un calendrier configure votre page de réservation personnelle e
 
 Dans l&#39;onglet **[!UICONTROL Configuration du calendrier]**, connectez votre calendrier et configurez les préférences de réunion.
 
-* **[!UICONTROL Connexion au calendrier]**—Select **[!UICONTROL Connexion à Outlook]** ou **[!UICONTROL Connexion à Google]** et suivi du processus de connexion.
+* **[!UICONTROL Connexion au calendrier]** : sélectionnez **[!UICONTROL Se connecter à Outlook]** ou **[!UICONTROL Se connecter à Google]** et suivez le processus de connexion.
 * **[!UICONTROL E-mail de confirmation de réunion]**—Définissez l&#39;objet et le corps de l&#39;e-mail de confirmation qu&#39;un prospect reçoit après avoir réservé une réunion. Pour ajouter un lien Équipes à la réunion, sélectionnez **[!UICONTROL Inclure le lien de la réunion Microsoft Teams]**.
 * **[!UICONTROL Préférences]** : définissez la durée de la réunion par défaut et la marge entre les réunions.
 

@@ -9,9 +9,9 @@ product_v2:
 role_v2:
   - id: b69b2659-1057-424e-8fc5-ed9e016dc554
     internal-label: User
-source-git-commit: 1b13b182b776816186d45362d06076d94d69eb68
+source-git-commit: 92d32a16dfd0db17d152b5c50deea23c08e0c55f
 workflow-type: tm+mt
-source-wordcount: '1185'
+source-wordcount: '1228'
 ht-degree: 8%
 ---
 # Notes de mise à jour d’[!DNL Adobe Marketo Qualifier]
@@ -20,13 +20,14 @@ ht-degree: 8%
 
 La date de publication de ces mises à jour reste à déterminer.
 
+* Écrivez des e-mails de point de contact dans le nouvel éditeur à l’aide d’une copie fixe, de sections écrites par l’IA ou des deux. Personnalisez les sujets et les corps avec des jetons CRM et Marketo et un texte de remplacement, insérez votre lien de réservation et prévisualisez l’e-mail d’un prospect avant d’ajouter des prospects. [En savoir plus](outbound-workflows.md#step-3-generate-and-review-touchpoints).
 * Examinez les brouillons sur la page Examiner les points de contact . Déterminez quels prospects ont passé tous les contrôles, ont été marqués pour examen ou n’ont pas pu être générés et comparez les scores lors de cinq contrôles qualité. Utilisez des commentaires spécifiques pour corriger les brouillons, ignorer la révision lorsqu’un brouillon convient tel qu’il a été rédigé ou réécrire les brouillons pour les prospects sélectionnés. [En savoir plus](outbound-workflows.md#review-and-refine-generated-emails).
 * Les onglets Aperçu des workflows sortants et Performances sortantes s&#39;ouvrent en fonction de vos propres résultats et affichent les mêmes prospects actifs et les mêmes numéros de réunion réservés pour le même filtre et la même période. Effacez le filtre pour afficher l’ensemble de l’organisation. Triez le tableau Campagnes dans Performances sortantes par n’importe quelle colonne. [En savoir plus](performance.md#overview-tab).
 
 ## Version de novembre 2026
 
 * Afficher les détails de chaque contact lié au prospect dans la liste des prospects, filtrer les prospects par contact et champ de compte et personnaliser les e-mails envoyés aux prospects avec jetons de contact et de compte. [En savoir plus](prospects.md#show-contact-details-in-the-leads-list).
-* Sélectionnez les prospects en bloc lorsque vous les ajoutez à un workflow sortant ou approuvez leurs e-mails. Utilisez la touche Maj enfoncée pour sélectionner une plage lors de l’ajout de prospects. [En savoir plus](outbound-workflows.md#step-5-add-prospects-and-start-email-generation).
+* Select des prospects en bloc lorsque vous les ajoutez à un workflow sortant ou approuvez leurs e-mails. Utilisez la touche Maj enfoncée pour sélectionner une plage lors de l’ajout de prospects. [En savoir plus](outbound-workflows.md#step-5-add-prospects-and-start-email-generation).
 * Les réunions réservées, LinkedInMails et les appels téléphoniques des workflows sortants apparaissent désormais sous la forme d’activités dans [!DNL Marketo Engage], de sorte que les marketeurs peuvent les utiliser dans les listes intelligentes, les déclencheurs et les rapports. [En savoir plus](integrations.md#configure-activity-sync-outbound-mapping).
 * Décrivez les comptes d’audience intelligente (Beta) avec vos propres champs de compte CRM, y compris les champs personnalisés et les valeurs de la liste de sélection de votre entreprise, telles que le secteur. [En savoir plus](smart-audience.md#describe-and-preview-accounts).
 * Recherchez des membres de l’équipe dans l’onglet E-mails de la fonctionnalité Performances sortantes pour trouver rapidement les résultats des e-mails d’un représentant. [En savoir plus](performance.md#emails-tab).
